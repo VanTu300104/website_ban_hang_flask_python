@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/base.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/header_adminsQLSP.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/ThemSanPham.css')}}">
+
+<body>
+    <div class="admin-panel">
+        <!-- Thanh bên -->
+        <aside class="sidebar">
+            <div class="sidebar__logo">
+                <h2 class="sidebar__logo-title">ADMIN</h2>
+            </div>
+            <div class="sidebar__menu">
+                <div class="sidebar__menu-item"><a href="/Admin" class="sidebar__menu-link">Dashboard</a></div>
+                <div class="sidebar__menu-item sidebar__menu-item--active"><a href="#" class="sidebar__menu-link">Quản lý Sản phẩm</a></div>
+                <div class="sidebar__menu-item"><a href="" class="sidebar__menu-link">Quản lý người dùng</a></div>
+                <div class="sidebar__menu-item"><a href="{{ url_for('dn.DangXuat') }}" style="text-decoration: none; color: white;">Đăng xuất</a></div>
+            </div>
+        </aside>
+
+        <!-- Nội dung chính -->
+        <main class="main-content">
+            <div class="header">
+                <h1 class="header__title">Quản trị hệ thống</h1>
+                <div class="header__user-info">
+                    {% if session.user_info %}
+                        <img src="{{ url_for('static', filename = session.user_info.Avatar) }}" alt="avatar_user" class="header__user-avatar">
+                    {% else %}
+                        <img src="/api/placeholder/50/50" alt="Avatar Admin" class="header__user-avatar">
+                    {% endif %}
+                </div>
+            </div>
+
+            {% block content %} {% endblock %}
+        </main>
+    </div>
+
+    {% block scripts %}
+    <script>
+        function previewImage(event) {
+            const input = event.target;
+            const previewId = input.getAttribute('data-preview');
+            const previewContainer = document.getElementById(previewId);
+
+            // Nếu là chọn nhiều ảnh
+            if (input.multiple) {
+                previewContainer.innerHTML = ''; // Xóa ảnh cũ
+                Array.from(input.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        //  tạo thẻ img mới thêm vào container.
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.style.maxHeight = '100px';
+                        img.style.marginTop = '10px';
+                        img.style.borderRadius = '8px';
+                        img.style.marginRight = '8px';
+                        previewContainer.appendChild(img);
+                    };
+                    //  đọc file và trả về dữ liệu dạng URL có thể gán vào src của <img>
+                    reader.readAsDataURL(file);
+                });
+                previewContainer.style.display = 'block';
+            }
+            // Nếu là chọn 1 ảnh
+            else {
+                const file = input.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        // Gán src của previewContainer là thẻ img thành dữ liệu ảnh.
+                        previewContainer.src = e.target.result;
+                        previewContainer.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    previewContainer.src = '#';
+                    previewContainer.style.display = 'none';
+                }
+            }
+        }
+    </script>
+
+    {% endblock %}
+</body>
+
+</html>

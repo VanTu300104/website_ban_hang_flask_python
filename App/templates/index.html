@@ -1,0 +1,108 @@
+{% extends "BaseTrangChu.html" %}
+{% block title %} Trang Chu {% endblock %}
+
+{% block content %}
+
+    <!-- banner -->
+    <section class="hero">
+        <div class="hero__content">
+            <h1 class="hero__title">Mô hình cao cấp </h1>
+            <p class="hero__subtitle">Bộ sưu tập mô hình đa dạng từ Anime, Gundam, Xe đến Nhân vật truyện tranh</p>
+        </div>
+    </section>
+
+    <!-- danh mục nổi bậc -->
+    <section class="categories">
+        <h2 class="section-title">Danh mục nổi bật</h2>
+        <div class="categories__container">
+            <div class="category-card">
+                <img src="{{url_for('static', filename = 'assets/images/DragonBall/mo-hinh-vegito-toc-xanh-cao-32cm-nang-900gr-no-box-1.png')}}" alt="Mô hình anime" class="category-card__image">
+                <div class="category-card__content">
+                    <h3 class="category-card__title">Mô hình anime</h3>
+                    <p class="category-card__desc">Bộ sưu tập mô hình nhân vật anime từ các series nổi tiếng</p>
+                    <a href="/MoHinhAnime" class="category-card__link">Xem thêm →</a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="{{url_for('static', filename = 'assets/images/Gundam/sp16.webp')}}" alt="Mô hình gundam" class="category-card__image">
+                <div class="category-card__content">
+                    <h3 class="category-card__title">Mô hình gundam</h3>
+                    <p class="category-card__desc">Các mô hình gundam đa dạng từ HG, RG đến PG</p>
+                    <a href="/MoHinhGunDam" class="category-card__link">Xem thêm →</a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="{{url_for('static', filename = 'assets/images/Xe/sp5.webp')}}" alt="Mô hình xe" class="category-card__image">
+                <div class="category-card__content">
+                    <h3 class="category-card__title">Mô hình xe</h3>
+                    <p class="category-card__desc">Bộ sưu tập mô hình xe hơi, xe đua tỉ lệ chính xác</p>
+                    <a href="/MoHinhXe" class="category-card__link">Xem thêm →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- sản phẩm nổi bậc  -->
+    <section class="products">
+        <div class="products__container">
+            <h2 class="section-title--light">Sản phẩm nổi bật</h2>
+            <div class="products__list">
+                {% for tables in Table %}
+                    <div class="product-card">
+                        <a href="{{ url_for('dept.ChiTietSanPham', masp = tables.MaSP) }}" class="products__click">
+                            <div class="product-card__image-container">
+                                <img src="{{url_for('static', filename = tables.img) }}" alt="Mô hình Naruto" class="product-card__image">
+                                <span class="product-card__badge">Mới</span>
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">{{tables.Ten}}</h3>
+                                <div class="product-card__price">
+                                    <span class="product-card__current-price">{{tables.Gia}}</span>
+                                    <span class="product-card__old-price">1.550.000₫</span>
+                                </div>
+                                <div class="product-card__actions">
+                                    <button type="button" class="product-card__button">Xem chi tiết</button>
+                                    <button class="product-card__wishlist">❤️</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor%}
+            </div>
+        </div>
+    </section>
+
+    <!-- dịch vụ  -->
+    <section class="services">
+        <div class="services__container">
+            <h2 class="section-title">Dịch vụ của chúng tôi</h2>
+            <div class="services__list">
+                <div class="service-card">
+                    <div class="service-card__icon">🚚</div>
+                    <h3 class="service-card__title">Giao hàng nhanh chóng</h3>
+                    <p class="service-card__desc">Giao hàng toàn quốc trong vòng 24-72 giờ với dịch vụ vận chuyển đáng tin cậy</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card__icon">🔒</div>
+                    <h3 class="service-card__title">Bảo hành chính hãng</h3>
+                    <p class="service-card__desc">Tất cả sản phẩm đều được bảo hành chính hãng và hỗ trợ đổi trả trong 7 ngày</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card__icon">💰</div>
+                    <h3 class="service-card__title">Thanh toán an toàn</h3>
+                    <p class="service-card__desc">Nhiều phương thức thanh toán an toàn, tiện lợi và đảm bảo bảo mật</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card__icon">🎁</div>
+                    <h3 class="service-card__title">Quà tặng đặc biệt</h3>
+                    <p class="service-card__desc">Nhiều ưu đãi và quà tặng đặc biệt cho khách hàng thân thiết</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

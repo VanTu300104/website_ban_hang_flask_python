@@ -1,0 +1,220 @@
+{% extends "BaseThemSanPham.html" %}
+{% block title %} Them san pham {% endblock %}
+
+{% block content %}
+
+<div class="product-form">
+    <div class="product-form__header">
+        <span>🛍️</span>
+        <div>
+            <h2 class="product-form__title">Sửa Sản Phẩm</h2>
+            <p class="product-form__subtitle">Sửa thông tin sản phẩm của bạn</p>
+        </div>
+    </div>
+
+    <div class="product-form__container">
+        <div class="success-message" id="successMessage">
+            ✅ Cập nhật sản phẩm thành công!
+        </div>
+
+        <form id="productForm" action="{{ url_for('qlsp.SuaSanPham') }}" method="post" enctype="multipart/form-data">
+            <div class="product-form__grid">
+                <div class="form-field form-field--half">
+                    <label for="MaSP" class="form-field__label">
+                        Mã Sản Phẩm <span class="form-field__required">*</span>
+                    </label>
+                    <input type="text" id="MaSP" name="MaSP" value="{{ product.MaSP }}" class="form-field__input">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="MaCTSP" class="form-field__label">
+                        Mã Chi Tiết Sản Phẩm <span class="form-field__required">*</span>
+                    </label>
+                    <input type="text" id="MaCTSP" name="MaCTSP" value="{{ product.MaCTSP }}" class="form-field__input">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="MaLSP" class="form-field__label">
+                        Mã Loại <span class="form-field__required">*</span>
+                    </label>
+                    <input type="text" id="MaLSP" name="MaLSP" value="{{ product.MaLSP }}" class="form-field__input">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="TenSP" class="form-field__label">
+                        Tên Sản Phẩm <span class="form-field__required">*</span>
+                    </label>
+                    <input type="text" id="TenSP" name="TenSP" value="{{ product.TenSP }}" class="form-field__input"
+                        >
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="DM" class="form-field__label">
+                        Danh mục <span class="form-field__required">*</span>
+                    </label>
+                    <select id="DM" name="DanhMuc" class="form-field__select">
+                        <option value="{{ product.DM }}" selected>-- Chọn danh mục --</option>
+                        <option value="DragonBall">DragonBall</option>
+                        <option value="OnePiece">OnePiece</option>
+                        <option value="Naruto">Naruto</option>
+                        <option value="GunDam">GunDam</option>
+                        <option value="Xe">Xe</option>
+                    </select>
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="Gia" class="form-field__label">Giá bán (VNĐ) <span
+                            class="form-field__required">*</span></label>
+                    <input type="number" id="Gia" name="Gia" value="{{ product.Gia }}" class="form-field__input"
+                        placeholder="VD: 320000" min="0" step="0.001" required>
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="ChieuCao" class="form-field__label">Chiều cao</label>
+                    <input type="text" id="ChieuCao" name="ChieuCao" value="{{ product.ChieuCao }}"
+                        class="form-field__input" placeholder="VD: 7-9, 32, 42...">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="TrongLuong" class="form-field__label">Trọng lượng (gram)</label>
+                    <input type="number" id="TrongLuong" name="TrongLuong" value="{{ product.TrongLuong }}"
+                        class="form-field__input" min="0" placeholder="VD: 400, 950...">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="ChatLieu" class="form-field__label">Chất liệu</label>
+                    <input type="text" id="ChatLieu" name="ChatLieu" value="{{ product.ChatLieu }}"
+                        class="form-field__input" placeholder="VD: PVC, ABS...">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="PhuKien" class="form-field__label">Phụ kiện đi kèm</label>
+                    <input type="text" id="PhuKien" name="PhuKien" value="{{ product.PhuKien }}"
+                        class="form-field__input" placeholder="VD: Không có, Nhân vật cơ bản + LED...">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="VoHop" class="form-field__label">Vỏ hộp</label>
+                    <input type="text" id="VoHop" name="VoHop" value="{{ product.VoHop }}" class="form-field__input"
+                        placeholder="VD: Có, Túi bóng, box màu...">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="TinhTrang" class="form-field__label">Tình trạng</label>
+                    <select id="TinhTrang" name="TinhTrang" class="form-field__select">
+                        <option value="{{ product.TinhTrang }}">-- Chọn tình trạng --</option>
+                        <option value="Còn mới">Còn mới</option>
+                        <option value="Đã qua sử dụng">Đã qua sử dụng</option>
+                    </select>
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="SanXuat" class="form-field__label">Nơi sản xuất</label>
+                    <input type="text" id="SanXuat" name="SanXuat" value="{{ product.SanXuat }}"
+                        class="form-field__input" placeholder="VD: Hàng nội địa Trung Quốc">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="Kieu" class="form-field__label">Kiểu</label>
+                    <input type="text" id="Kieu" name="Kieu" value="{{ product.Kieu }}" class="form-field__input"
+                        placeholder="VD: Cố định, Không thể cử động...">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="TenNhanVat" class="form-field__label">Tên nhân vật</label>
+                    <input type="text" id="TenNhanVat" name="TenNhanVat" value="{{ product.TenNV }}"
+                        class="form-field__input" placeholder="VD: Goku, Vegeta, Rồng Trái Đất...">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="ThuongHieu" class="form-field__label">Thương Hiệu</label>
+                    <input type="text" id="ThuongHieu" name="ThuongHieu" value="{{ product.ThuongHieu }}"
+                        class="form-field__input">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="Loai" class="form-field__label">Loại</label>
+                    <input type="text" id="Loai" name="Loai" value="{{ product.Loai }}" class="form-field__input">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="TiLe" class="form-field__label">Tỉ Lệ</label>
+                    <input type="text" id="TiLe" name="TiLe" value="{{ product.TiLe }}" class="form-field__input"
+                        placeholder="VD: Goku, Vegeta, Rồng Trái Đất...">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="SoLuong" class="form-field__label">
+                        Số lượng tồn kho <span class="form-field__required">*</span>
+                    </label>
+                    <input type="number" id="SoLuong" name="SoLuong" value="{{ product.SL }}" class="form-field__input"
+                        placeholder="VD: 100, 101, 102..." min="0">
+                </div>
+
+                <div class="form-field form-field--half">
+                    <label for="Maimg" class="form-field__label">
+                        Mã Ảnh<span class="form-field__required">*</span>
+                    </label>
+                    <input type="text" id="Maimg" name="Maimg" value="{{ product.MaIMG }}" class="form-field__input"
+                        required>
+                </div>
+
+
+                <!-- Ảnh chính  -->
+                <div class="form-field form-field--full">
+                    <label for="mainImage" class="form-field__label">Ảnh chính hiện tại</label>
+                     {% if product.ImgUrl %}
+                        <img src="{{ url_for('static', filename= product.ImgUrl) }}" alt="Ảnh hiện tại" width="100" height="100"
+                            style="margin-top: 10px; border-radius: 8px; object-fit: cover;">
+                     {% endif %}
+                    <div class="file-upload">
+                        <input type="file" id="mainImage" name="mainImage" class="file-upload__input" accept="image/*"
+                            onchange="previewImage(event)" data-preview="preview1">
+                        <label for="mainImage" class="file-upload__label">
+                            <div class="file-upload__text">🖼️ Chọn ảnh đại diện</div>
+                            <small>Chỉ 1 ảnh chính, PNG/JPG</small>
+                        </label>
+
+                        <label for="mainImage" class="form-field__label">Ảnh chính sau khi sửa</label>
+                        <img id="preview1" src="#" alt="Preview"
+                            style="display:none; max-height: 100px; margin-top: 10px; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <!-- Ảnh phụ -->
+                <div class="form-field form-field--full">
+                    <label for="extraImages" class="form-field__label">Ảnh phụ hiện tại</label>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        {% for img in extra_images %}
+                        <div style="text-align: center;">
+                            <img src="{{ url_for('static', filename=img[1]) }}" width="100" height="100"
+                                style="object-fit: cover; border: 1px solid #ccc;" />
+                            <p style="font-size: 12px;">{{ img[0] }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="file-upload">
+                        <input type="file" id="extraImages" name="extraImages" class="file-upload__input"
+                            accept="image/*" onchange="previewImage(event)" data-preview="preview2" multiple>
+
+                        <label for="extraImages" class="file-upload__label">
+                            <div class="file-upload__text">📂 Chọn nhiều ảnh phụ</div>
+                            <small>Bạn có thể chọn nhiều ảnh, PNG/JPG</small>
+                        </label>
+                        <label for="extraImages" class="form-field__label">Ảnh phụ sau khi sửa</label>
+                        <div id="preview2" style="display: none; flex-wrap: wrap; gap: 10px; margin-top: 10px;"></div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="button button--primary">
+                        💾 Cập nhật sản phẩm
+                    </button>
+                    <button type="reset" class="button button--secondary">
+                        🔄 Khôi phục
+                    </button>
+                </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

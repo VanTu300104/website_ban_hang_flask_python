@@ -1,0 +1,597 @@
+  /* Banner */
+.page-banner-OnePiece
+{
+    height: 500px;
+    background-image: url('/static/assets/images/A_photograph_features_six_collectible_figurines_fr_resized_2048x1152.png');
+    background-size: 100%;
+    background-position:initial;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-align: center;
+    background-repeat: no-repeat;
+}
+
+.page-banner__content 
+{
+    max-width: 800px;
+    padding: 0 1rem;
+}
+
+.page-banner__title 
+{
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.page-banner__text 
+{
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Breadcrumb */
+.breadcrumb 
+{
+    background-color: var(--white);
+    padding: 1rem 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.breadcrumb__container 
+{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.breadcrumb__list 
+{
+    display: flex;
+    list-style: none;
+}
+
+.breadcrumb__item 
+{
+    font-size: 0.9rem;
+}
+
+.breadcrumb__item:not(:last-child)::after 
+{
+    content: '›';
+    margin: 0 0.5rem;
+    color: var(--gray);
+}
+
+.breadcrumb__link 
+{
+    color: var(--light-black);
+    text-decoration: none;
+}
+
+.breadcrumb__link:hover 
+{
+    color: var(--primary-red);
+}
+
+.breadcrumb__link--active 
+{
+    color: var(--primary-red);
+    font-weight: 500;
+}
+
+/* Filter Section */
+.filter 
+{
+    padding: 2rem 0;
+    background-color: var(--white);
+}
+
+.filter__container 
+{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.filter__group 
+{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.filter__label
+{
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.filter__select 
+{
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.filter__view-options 
+{
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filter__view-btn 
+{
+    background: none;
+    border: 1px solid var(--gray);
+    padding: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter__view-btn:hover, .filter__view-btn--active 
+{
+    background-color: var(--primary-red);
+    color: var(--white);
+    border-color: var(--primary-red);
+}
+
+/* Categories Section */
+.anime-categories 
+{
+    padding: 3rem 0;
+    background-color: var(--light-gray);
+}
+
+.anime-categories__container 
+{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.anime-categories__title 
+{
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.anime-categories__list 
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.anime-category 
+{
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--white);
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--primary-black);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.anime-category:hover, .anime-category--active 
+{
+    background-color: var(--primary-red);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(230, 0, 0, 0.2);
+}
+
+.anime-category__icon 
+{
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Products Grid */
+.products-grid 
+{
+    padding: 1rem 0 4rem;
+}
+
+.products-grid__container 
+{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.products-grid__list 
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.product-card 
+{
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    flex: 1;
+    min-width: 250px;
+    max-width: calc(25% - 1.5rem);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.product-card:hover 
+{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-card__image-container 
+{
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.product-card__image 
+{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-card__image 
+{
+    transform: scale(1.05);
+}
+
+.product-card__badge 
+{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--primary-red);
+    color: var(--white);
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 500;
+    z-index: 1;
+}
+
+.product-card__content 
+{
+    padding: 1.5rem;
+}
+
+.product-card__series 
+{
+    font-size: 0.8rem;
+    color: var(--primary-red);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.product-card__title 
+{
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-black);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.product-card__stars 
+{
+    display: flex;
+    margin-bottom: 0.5rem;
+    color: #ffb100;
+    font-size: 0.8rem;
+}
+
+.product-card__rating-count 
+{
+    font-size: 0.8rem;
+    color: #777;
+    margin-left: 0.5rem;
+}
+
+.product-card__price 
+{
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.product-card__current-price 
+{
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-red);
+}
+
+.product-card__old-price 
+{
+    font-size: 0.9rem;
+    color: #777;
+    text-decoration: line-through;
+    margin-left: 0.5rem;
+}
+
+.product-card__actions 
+{
+    display: flex;
+    justify-content: space-between;
+}
+
+.product-card__button 
+{
+    background-color: var(--primary-black);
+    color: var(--white);
+    border: none;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: 500;
+}
+
+.product-card__button:hover 
+{
+    background-color: var(--primary-red);
+}
+
+.product-card__wishlist 
+{
+    background: none;
+    border: 1px solid var(--gray);
+    padding: 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.product-card__wishlist:hover 
+{
+    background-color: #f8f8f8;
+    color: var(--primary-red);
+}
+
+.products__click
+{
+    text-decoration: none;
+}
+
+/* Pagination */
+.pagination 
+{
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+.pagination__list 
+{
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+}
+
+.pagination__item 
+{
+    display: inline-block;
+}
+
+.pagination__link 
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-decoration: none;
+    color: var(--primary-black);
+    font-weight: 500;
+    border: 1px solid var(--gray);
+    transition: all 0.3s;
+}
+
+.pagination__link:hover, .pagination__link--active 
+{
+    background-color: var(--primary-red);
+    color: var(--white);
+    border-color: var(--primary-red);
+}
+
+/* Featured Collections */
+.featured-collections 
+{
+    padding: 4rem 0;
+    background-color: var(--primary-black);
+    color: var(--white);
+}
+
+.featured-collections__container 
+{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section-title--light 
+{
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    font-weight: 600;
+    color: var(--white);
+    position: relative;
+}
+
+.section-title--light::after 
+{
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--primary-red);
+}
+
+.collections 
+{
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 1rem 0.5rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.collections::-webkit-scrollbar 
+{
+    display: none;
+}
+
+.collection-card 
+{
+    min-width: 280px;
+    background-color: var(--light-black);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    scroll-snap-align: start;
+}
+
+.collection-card:hover 
+{
+    transform: translateY(-5px);
+}
+
+.collection-card__image 
+{
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    background-color: var(--white);
+}
+
+.collection-card__content 
+{
+    padding: 1.5rem;
+}
+
+.collection-card__title 
+{
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.collection-card__count 
+{
+    font-size: 0.9rem;
+    color: #bbb;
+    margin-bottom: 1rem;
+}
+
+.collection-card__button 
+{
+    display: inline-block;
+    background-color: var(--primary-red);
+    color: var(--white);
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    font-size: 0.9rem;
+}
+
+.collection-card__button:hover 
+{
+    background-color: var(--dark-red);
+}
+
+/* Newsletter */
+.newsletter {
+    background-color: var(--primary-red);
+    padding: 4rem 1rem;
+    color: var(--white);
+}
+
+.newsletter__container 
+{
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.newsletter__title 
+{
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.newsletter__desc 
+{
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+.newsletter__form 
+{
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.newsletter__input 
+{
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 1rem;
+}
+
+.newsletter__button 
+{
+    background-color: var(--primary-black);
+    color: var(--white);
+    border: none;
+    padding: 0 1.5rem;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.newsletter__button:hover 
+{
+    background-color: var(--light-black);
+}

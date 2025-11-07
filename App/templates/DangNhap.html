@@ -1,0 +1,58 @@
+{% extends "BaseDangNhap.html" %}
+{% block title %} {% endblock %}
+
+{% block content %}
+    <!-- Login Block -->
+    <section class="login">
+        <h2 class="login__title">Đăng nhập</h2>
+        
+        <form class="login__form" action="{{ url_for('dn.DangNhap') }}" method="post">
+            <div class="form-group">
+                <label for="tentaikhoan" class="form-group__label">Tài Khoản</label>
+                <input type="text" id="tentaikhoan" name="tentaikhoan" class="form-group__input" placeholder="Nhập tài khoản đăng nhập của bạn" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-group__label">Mật khẩu</label>
+                <input type="password" id="password" name="password" class="form-group__input" placeholder="Nhập mật khẩu của bạn" required>
+                
+                <div class="form-group__extras">
+                    <div class="checkbox">
+                        <input type="checkbox" id="rememberAdmin" name="rememberAdmin" class="checkbox__input">
+                        <label for="rememberAdmin" class="checkbox__label">Đăng nhập với quyền Admin</label>
+                    </div>
+                    
+                    <a href="{{ url_for('dn.FormQuenMK') }}" class="link link--forgot">Quên mật khẩu?</a>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn--primary">Đăng nhập</button>
+        </form>
+        
+        <div class="divider">
+            <span class="divider__text">Hoặc đăng nhập với</span>
+        </div>
+        
+        <div class="social-login">
+            <a href="#" class="social-login__btn">
+                <i class="social-login__icon social-login__icon--facebook fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-login__btn">
+                <i class="social-login__icon social-login__icon--google fab fa-google"></i>
+            </a>
+        </div>
+        
+        <div class="login__footer">
+            Chưa có tài khoản? <a href="/DangKy" class="link link--register">Đăng ký ngay</a>
+        </div>
+    </section>
+
+    <!-- {% if message %}
+        <script>
+            var message = "{{ message }}";
+            if (message) {
+                alert(message);
+            }
+        </script>
+    {% endif %} -->
+{% endblock %}

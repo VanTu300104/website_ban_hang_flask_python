@@ -1,0 +1,205 @@
+
+ .main-content 
+ {
+     margin-left: 260px;
+     flex: 1;
+     padding: 0;
+ }
+ /*PHẦN QUẢN LÝ SẢN PHẨM  */
+ /* Header của section */
+ .section-header 
+ {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-bottom: 20px;
+ }
+
+ /* Tiêu đề section */
+ .section-header__title 
+ {
+     font-size: 24px;
+     font-weight: 600;
+     color: #2d3748;
+ }
+
+ /*  CÁC BUTTON */
+ .btn 
+ {
+     padding: 10px 20px;
+     border: none;
+     border-radius: 6px;
+     cursor: pointer;
+     font-size: 14px;
+     font-weight: 500;
+     transition: all 0.3s ease;
+     transform: translateY(-40%);
+ }
+
+ /* Button chính màu xanh */
+ .btn--primary 
+ {
+     background-color: #4299e1;
+     color: white;
+ }
+
+ .btn--primary:hover 
+ {
+     background-color: #3182ce;
+ }
+
+ /* Button chỉnh sửa */
+ .btn--edit 
+ {
+     padding: 6px 12px;
+     background-color: #4299e1;
+     color: white;
+     border: none;
+     border-radius: 4px;
+     cursor: pointer;
+     font-size: 12px;
+ }
+
+ .btn--edit:hover 
+ {
+     background-color: #3182ce;
+ }
+
+ /* Button xóa */
+ .btn--delete 
+ {
+     padding: 6px 12px;
+     background-color: #e53e3e;
+     color: white;
+     border: none;
+     border-radius: 4px;
+     cursor: pointer;
+     font-size: 12px;
+ }
+
+ .btn--delete:hover 
+ {
+     background-color: #c53030;
+ }
+
+ /* === PHẦN TÌM KIẾM === */
+ .search-section 
+ {
+     background: white;
+     padding: 20px;
+     border-radius: 8px;
+     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+     margin-bottom: 20px;
+     display: flex;
+     gap: 10px;
+ }
+
+ /* Ô input tìm kiếm */
+ .search-section__input 
+ {
+     flex: 1;
+     padding: 10px 15px;
+     border: 2px solid #e2e8f0;
+     border-radius: 6px;
+     font-size: 14px;
+ }
+
+ .search-section__input:focus 
+ {
+     outline: none;
+     border-color: #4299e1;
+ }
+
+ /* Button tìm kiếm */
+ .search-section__btn 
+ {
+     padding: 10px 20px;
+     background-color: #4299e1;
+     color: white;
+     border: none;
+     border-radius: 6px;
+     cursor: pointer;
+ }
+
+ .search-section__btn:hover 
+ {
+     background-color: #3182ce;
+ }
+
+ /* === BẢNG DANH SÁCH === */
+ .products-table 
+ {
+     background: white;
+     border-radius: 8px;
+     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+     overflow: hidden;
+ }
+
+ /* Bảng chính */
+ .products-table__table 
+ {
+     width: 100%;
+     border-collapse: collapse;
+ }
+
+ /* Ô trong bảng */
+ .products-table__cell 
+ {
+     padding: 15px;
+     text-align: left;
+     border-bottom: 1px solid #e2e8f0;
+ }
+
+ /* Header của bảng */
+ .products-table__header 
+ {
+     background-color: #f7fafc;
+     font-weight: 600;
+     color: #4a5568;
+     font-size: 14px;
+ }
+
+ /* Dòng trong bảng */
+ .products-table__row:hover 
+ {
+     background-color: #f7fafc;
+ }
+
+ /* Hình ảnh sản phẩm */
+ .products-table__image 
+ {
+     border-radius: 4px;
+ }
+
+ /* Cột thao tác */
+ .products-table__actions 
+ {
+     display: flex;
+     gap: 8px;
+     margin-top: 40px;
+ }
+
+ /* Giá sản phẩm */
+ .products-table__price 
+ {
+     font-weight: 600;
+     color: #2d3748;
+ }
+
+ /* Số lượng tồn kho */
+ .products-table__stock 
+ {
+     padding: 4px 8px;
+     background-color: #c6f6d5;
+     color: #22543d;
+     border-radius: 4px;
+     font-size: 12px;
+     font-weight: 500;
+ }
+
+ /* ID sản phẩm */
+ .products-table__id 
+ {
+     font-weight: bold;
+     color: #2d3748;
+ }

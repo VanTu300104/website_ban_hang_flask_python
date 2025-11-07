@@ -1,0 +1,89 @@
+{% extends "BaseThemNguoiDung.html" %}
+{% block title %} Them nguoi dung {% endblock %}
+
+{% block content %}
+
+    <div class="product-form">
+        <div class="product-form__header">
+            <span>🛍️</span>
+            <div>
+                <h2 class="product-form__title">Cập nhật Khoản Người Dùng</h2>
+                <p class="product-form__subtitle">cập nhật thông tin người dùng</p>
+            </div>
+        </div>
+
+        <div class="product-form__container">
+            <div class="success-message" id="successMessage">
+                ✅ Cập nhật sản phẩm thành công!
+            </div>
+
+            <form id="productForm" action="{{ url_for('qlnd.SuaNguoidung') }}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="MaND" value="{{ user.MaND }}">
+                <div class="product-form__grid">
+                    <div class="form-field form-field--half">
+                        <label for="TenND" class="form-field__label">
+                            Tên người dùng <span class="form-field__required">*</span>
+                        </label>
+                        <input type="text" id="TenND" name="TenND" value="{{ user.TenNguoiDung }}" class="form-field__input" required>
+                    </div>
+
+                    <div class="form-field form-field--half">
+                        <label for="TenDN" class="form-field__label">
+                            Tên đăng nhập <span class="form-field__required">*</span>
+                        </label>
+                        <input type="text" class="form-field__select" id="TenDN" name="TenDN" value="{{ user.TenDangNhap }}" required>
+                    </div>
+
+                    <div class="form-field form-field--half">
+                        <label for="password" class="form-field__label">
+                            Mật khẩu <span class="form-field__required">*</span>
+                        </label>
+                        <input type="text" id="password" name="password" value="{{ user.MatKhau }}" class="form-field__input"required>
+                    </div>
+
+                    <div class="form-field form-field--half">
+                        <label for="phone" class="form-field__label">Số điện thoại</label>
+                        <input type="tel" id="phone" name="phone" value="{{ user.SoDienThoai }}" class="form-field__input" pattern="[0-9]{10,11}">
+                    </div>
+
+                    <div class="form-field form-field--half">
+                        <label for="email" class="form-field__label"> Email </label>
+                        <input type="email" id="email" name="email" value="{{ user.Email }}" class="form-field__input"required>
+                    </div>
+
+                    <div class="form-field form-field--half">
+                        <label for="LoaiTK" class="form-field__label">Loại tài khoản</label>
+                        <input type="text" id="LoaiTK" name="LoaiTK" value="{{ user.LoaiTK }}" class="form-field__input">
+                    </div>
+                    
+                </div>
+
+                <div class="form-field form-field--full">
+                    <label for="avatar" class="form-field__label">Avatar cũ</label>
+                    <div class="file-upload">
+                        {% if user.Avatar %}
+                            <img src="{{ url_for('static', filename=user.Avatar) }}" alt="Avatar" width="100">
+                        {% endif %}
+                        <input type="file" id="avatar" name="avatar" class="file-upload__input" accept="image/*" onchange="previewAvatar(event)">
+                        <label for="productImage" class="file-upload__label">
+                            <div class="file-upload__text">📷 Chọn hình ảnh đại diện</div>
+                            <small>PNG, JPG, GIF (tối đa 5MB)</small>
+                        </label>
+                        <label class="form-field__label">Avatar mới</label>
+                        <img id="avatarPreview" src="#" alt="Preview" style="display:none; max-height: 200px; margin-top: 10px; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="button button--primary">
+                        💾 Cập nhật 
+                    </button>
+                    <button type="reset" class="button button--secondary">
+                        🔄 Khôi phục
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

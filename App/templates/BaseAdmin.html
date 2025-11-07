@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/base.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/header_admin.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/admin.css')}}">
+</head>
+
+<body>
+    <div class="admin-panel">
+        <!-- Thanh bên -->
+        <aside class="sidebar">
+            <div class="sidebar__logo">
+                <h2 class="sidebar__logo-title">ADMIN</h2>
+            </div>
+            <div class="sidebar__menu">
+                <div class="sidebar__menu-item sidebar__menu-item--active"><a href="/Admin"
+                        class="sidebar__menu-link">Dashboard</a></div>
+                <div class="sidebar__menu-item"><a href="{{ url_for('qlsp.QuanLiSanPham') }}"
+                        class="sidebar__menu-link">Quản lý Sản phẩm</a></div>
+                <div class="sidebar__menu-item"><a href="{{ url_for('qlnd.QuanLiNguoiDung') }}"
+                        class="sidebar__menu-link">Quản lý người dùng</a></div>
+                <div class="sidebar__menu-item"><a href="{{ url_for('dn.DangXuat') }}"
+                        style="text-decoration: none; color: white;">Đăng xuất</a></div>
+            </div>
+        </aside>
+
+        <!-- Nội dung chính -->
+        <main class="main-content">
+            <div class="header">
+                <h1 class="header__title">Quản trị hệ thống</h1>
+                <div class="header__user-info">
+                    {% if session.user_info %}
+                        {% if session.user_info.LoaiTaiKhoan == 'nguoidung' %}
+                            <img src="{{ url_for('static', filename=session.user_info.Avatar) }}" alt="avatar_user" class="header__user-avatar">
+                        {% elif session.user_info.LoaiTaiKhoan == 'admin' %}
+                            <img src="{{ url_for('static', filename=session.user_info.Avatar) }}" alt="avatar_admin"
+                                class="header__user-avatar">
+                        {% endif %}
+                    {% else %}
+                        <img src="/api/placeholder/50/50" alt="Avatar Mặc định" class="header__user-avatar">
+                    {% endif %}
+
+                </div>
+            </div>
+
+            {% block content %} {% endblock %}
+        </main>
+    </div>
+
+    {% block script %} 
+    <script>
+        var message = "{{ message }}";
+        if (message) {
+            alert(message);
+        }
+    </script>
+    {% endblock %}
+</body>
+
+</html>

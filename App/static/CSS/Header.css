@@ -1,0 +1,246 @@
+.header {
+    background-color: var(--primary-black);
+    color: var(--white);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.header_logo {
+    width: 7rem;
+    height: 5rem;
+}
+
+.header__nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-left: 5%;
+}
+
+.header__nav-item {
+    list-style: none;
+}
+
+.header__nav-link {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.header__nav-link:hover {
+    color: var(--primary-red);
+}
+
+.header__nav-link--click {
+    color: var(--primary-red);
+    border-bottom: 2px solid var(--primary-red);
+    padding-bottom: 0.3rem;
+}
+
+
+.header__actions 
+{
+    display: flex;
+    gap: 1rem;
+    /* position: relative; */
+}
+
+/* tìm kiếm*/
+
+.header__actions-text-search 
+{
+    border-radius: 10px;
+    padding-left: 20px;
+    height: 1.7rem;
+    /* position: absolute; */
+    transform: translateX(2%);
+    margin-top: 2%;
+}
+
+.header__action-btn 
+{
+    background-color: var(--white);
+    /* position: absolute; */
+    top: 44.5%;
+    right: 17%;
+    color: var(--primary-black);
+    border: none;
+    transform: translatex(-200%);
+    cursor: pointer;
+}
+
+
+.header__nav-item-dropdown {
+    list-style-type: none;
+    display: none;
+    width: 160px;
+    height: 88px;
+    background-color: #2b2b2b;
+    position: absolute;
+    z-index: 3;
+    margin-top: 1%;
+    border-left: solid 1px;
+    border-right: solid 1px;
+    border-bottom: solid 1px;
+    border-top: solid 1px;
+}
+
+/* fix di chuột vào danh mục  */
+.header__nav-item-dropdown::before {
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    left: 0;
+    top: -20px;
+    content: "";
+    background-color: white;
+    opacity: 0;
+}
+
+/* dropdown anime */
+.header__nav-dropdown-anime {
+    width: 160px;
+    height: 88px;
+    background-color: #2b2b2b;
+    position: absolute;
+    left: 101%;
+    top: 0.05%;
+    z-index: 3;
+    border-right: solid 1px;
+    display: none;
+}
+
+.header__nav-list-category--hover:hover {
+    width: 200px;
+    border-right: solid 1px;
+}
+
+.header__nav-list-category--hover-item:hover .header__nav-dropdown-anime {
+    display: block;
+}
+
+.header__nav-list-category {
+    list-style-type: none;
+    text-align: center;
+    padding: 3px 0;
+    border-top: solid 1px;
+    border-bottom: solid 1px;
+}
+
+.header__nav-list-category:hover {
+    background-color: #3c3c3c;
+}
+
+.header__nav-link-dropdown {
+    text-decoration: none;
+    color: white;
+}
+
+.header__nav-link-dropdown:active {
+    color: var(--primary-red);
+}
+
+.header__nav-item--hover:hover .header__nav-item-dropdown {
+    display: block;
+}
+
+.header__nav-item--hover {
+    cursor: pointer;
+}
+
+.header__nav-title-dropdown {
+    font-weight: 500;
+}
+
+.header__nav-title-dropdown:hover {
+    opacity: 0.6;
+    color: var(--primary-red);
+}
+
+/* user  cart*/
+.header__actions-list-category-user {
+    width: 7rem;
+    height: 3rem;
+    background-color: #2b2b2b;
+    position: absolute;
+    transform: translateY(0.5rem);
+    display: none;
+    z-index: 3;
+}
+
+/* fix di chuột user */
+.header__actions-list-category-user::before {
+    content: "";
+    width: 7rem;
+    height: 0.9rem;
+    background-color: red;
+    position: absolute;
+    transform: translateY(-70%);
+    opacity: 0;
+}
+
+.header__actions-list {
+    list-style-type: none;
+    display: flex;
+}
+
+.header__actions-caterory-user-item {
+    text-align: center;
+}
+
+.header__actions-caterory-user-item:hover {
+    background-color: #3c3c3c;
+}
+
+.header__actions-caterory-user-item--border {
+    border-bottom: solid 1px black;
+    padding-bottom: 2px;
+}
+
+.header__actions-list-item {
+    margin-left: 100%;
+}
+
+.header__actions-list-link {
+    text-decoration: none;
+    color: var(--white);
+}
+
+.header__actions-user-list {
+    list-style-type: none;
+}
+
+.header__actions-list-icon {
+    color: var(--white);
+}
+
+.header__actions-list-item--hover:hover .header__actions-list-category-user {
+    display: block;
+}
+
+.header__actions-list-icon:hover {
+    color: var(--primary-red);
+}
+
+.header__nav-link-dropdown--click {
+    color: var(--primary-red);
+}
+
+.header__actions-list-link--click:active {
+    color: var(--primary-red);
+
+}

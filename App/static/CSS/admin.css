@@ -1,0 +1,264 @@
+/* Block: main-content */
+.main-content 
+{
+    flex: 1;
+    margin-left: 250px;
+    padding: 20px;
+}
+
+
+/* Block: content-section */
+.content-section 
+{
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+/* Modifier: content-section--active */
+.content-section--active
+{
+    display: block;
+}
+
+/* Element: content-section__header */
+.content-section__header 
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Element: content-section__title */
+.content-section__title 
+{
+    font-size: 20px;
+    color: #333;
+}
+
+/* Block: button */
+.button 
+{
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+/* Modifier: button--primary */
+.button--primary 
+{
+    background-color: #007bff;
+    color: #fff;
+}
+
+.button--primary:hover 
+{
+    background-color: #0069d9;
+}
+
+/* Modifier: button--edit */
+.button--edit 
+{
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.button--edit:hover 
+{
+    background-color: #e0a800;
+}
+
+/* Modifier: button--delete */
+.button--delete 
+{
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.button--delete:hover
+{
+    background-color: #c82333;
+}
+
+/* Modifier: button--secondary */
+.button--secondary 
+{
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.button--secondary:hover 
+{
+    background-color: #5a6268;
+}
+
+/* Block: data-table */
+.data-table 
+{
+    overflow-x: auto;
+}
+
+.data-table__table 
+{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table__header,
+.data-table__cell 
+{
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.data-table__header 
+{
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+}
+
+.data-table__row:hover 
+{
+    background-color: #f5f5f5;
+}
+
+/* Element: data-table__actions */
+.data-table__actions 
+{
+    display: flex;
+    gap: 5px;
+}
+
+/* Block: search-bar */
+.search-bar 
+{
+    margin-bottom: 20px;
+    display: flex;
+}
+
+.search-bar__input 
+{
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px 0 0 4px;
+    font-size: 14px;
+}
+
+.search-bar__button 
+{
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.search-bar__button:hover 
+{
+    background-color: #0069d9;
+}
+
+/* Block: dashboard-card */
+.dashboard-card 
+{
+    color: white;
+    padding: 20px;
+    border-radius: 5px;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Modifier: dashboard-card--blue */
+.dashboard-card--blue 
+{
+    background-color: #007bff;
+}
+
+/* Modifier: dashboard-card--green */
+.dashboard-card--green 
+{
+    background-color: #28a745;
+}
+
+.dashboard-card__title 
+{
+    margin: 0;
+}
+
+.dashboard-card__value 
+{
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Block: card-grid */
+.card-grid 
+{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* Block: product-image */
+.product-image 
+{
+    width: 50px;
+    height: auto;
+}
+
+/* Block: user-avatar */
+.user-avatar 
+{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+/* Responsive - Thiết kế đáp ứng */
+@media (max-width: 992px) 
+{
+    .sidebar 
+    {
+        width: 200px;
+    }
+
+    .main-content 
+    {
+        margin-left: 200px;
+    }
+}
+
+@media (max-width: 768px) 
+{
+    .admin-panel 
+    {
+        flex-direction: column;
+    }
+
+    .sidebar 
+    {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding-bottom: 20px;
+    }
+
+    .main-content 
+    {
+        margin-left: 0;
+    }
+}

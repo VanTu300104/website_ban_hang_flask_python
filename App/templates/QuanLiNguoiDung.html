@@ -1,0 +1,76 @@
+{% extends "BaseQuanLiNguoidung.html" %}
+{% block title %} Quan li nguoi dung {% endblock %}
+
+{% block content %}
+    <!-- Phần quản lý sản phẩm -->
+    <section id="products" class="products-section">
+        <!-- Phần tìm kiếm -->
+         <form action="{{ url_for('qlnd.QuanLiNguoiDung') }}" method="get">
+             <div class="search-section">
+                     <input type="text" name="search_user" id="productSearch" class="search-section__input" placeholder="Tìm kiếm người dùng...">
+                     <button type="submit" class="search-section__btn">Tìm kiếm</button>
+             </div>
+         </form>
+
+        <div class="section-header">
+            <h2 class="section-header__title"></h2>
+            <button class="btn btn--primary"><a href="{{ url_for('qlnd.FormThemNguoiDung') }}" style="text-decoration: none; color: white;">Thêm
+                    người dùng mới</a></button>
+        </div>
+
+        <!-- Bảng danh sách sản phẩm -->
+        <div class="products-table">
+            <table class="products-table__table">
+                <thead>
+                    <tr class="products-table__row">
+                        <th class="products-table__cell products-table__header">MaND</th>
+                        <th class="products-table__cell products-table__header">Avatar</th>
+                        <th class="products-table__cell products-table__header">Tên người dùng</th>
+                        <th class="products-table__cell products-table__header">Email</th>
+                        <th class="products-table__cell products-table__header">Tên đăng nhập</th>
+                        <th class="products-table__cell products-table__header">Mật khẩu</th>
+                        <th class="products-table__cell products-table__header">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTable">
+                    {% if tables %}
+                        {% for item in tables %}
+                            <tr class="products-table__row">
+                                <td class="products-table__cell">
+                                    <span class="products-table__id">{{ item.MaND }}</span>
+                                </td>
+                                <td class="products-table__cell">
+                                {% if item.Avatar %}
+                                    <img src="{{ url_for('static', filename=item.Avatar) }}" alt="{{ item.TenNguoiDung }}" width="50" class="products-table__image">
+                                {% else %}
+                                    <span>Không có ảnh</span>
+                                {% endif %}
+                                </td>
+                                <td class="products-table__cell">{{ item.TenNguoiDung }}</td>
+                                <td class="products-table__cell">{{ item.Email }}</td>
+                                <td class="products-table__cell products-table__price">{{ item.TenDangNhap }}</td>
+                                <td class="products-table__cell">
+                                    <span class="products-table__stock">{{ item.MatKhau }}</span>
+                                </td>
+                                <td class="products-table__cell products-table__actions">
+                                    <form action="{{ url_for('qlnd.FormSuaNguoidung') }}" method="get">
+                                        <input type="hidden" name="MaND" value="{{ item.MaND }}">
+                                        <button type="submit" class="btn btn--edit">Sửa</button>
+                                    </form>
+                                    <form action="{{ url_for('qlnd.XoaNguoiDung') }}" method="get">
+                                        <input type="hidden" name="MaND" value="{{ item.MaND }}">
+                                        <button type="submit" class="btn btn--delete">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <div style="width: 100%; height: 300px; display: flex;">
+                            <h3 style="margin: auto;">Không tìm thấy người dùng trên</h3>
+                        </div>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

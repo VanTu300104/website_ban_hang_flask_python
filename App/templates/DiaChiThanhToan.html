@@ -1,0 +1,146 @@
+{% extends "BaseDiaChiThanhToan.html" %}
+{% block title %}Dia chi thanh toan {% endblock %}
+
+{% block content %}
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb__container">
+            <div class="breadcrumb__list">
+                <a href="/" class="breadcrumb__link">Trang chủ</a>
+                <span class="breadcrumb__separator">/</span>
+                <a href="#" class="breadcrumb__link">Giỏ hàng</a>
+                <span class="breadcrumb__separator">/</span>
+                <a href="#" class="breadcrumb__link">Thanh toán</a>
+                <span class="breadcrumb__separator">/</span>
+                <span class="breadcrumb__current">Thông tin giao hàng</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shipping Info Section -->
+    <section class="shipping-info">
+        <div class="shipping-info__container">
+            <h1 class="shipping-info__title">Thông tin giao hàng</h1>
+            
+            <div class="form-container">
+                <h2 class="form-container__title">Địa chỉ giao hàng</h2>
+                
+                <form class="{{ url_for('tt.ThanhToan') }}" id="shippingForm" method="post">
+                    <!-- Họ tên và Số điện thoại -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-group__label form-group__label--required" for="fullName">
+                                Họ và tên
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-group__input" 
+                                id="fullName" 
+                                name="fullName"
+                                placeholder="Nhập họ và tên đầy đủ"
+                                required>
+                            <div class="form-group__error">Vui lòng nhập họ và tên</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-group__label form-group__label--required" for="phoneNumber">
+                                Số điện thoại
+                            </label>
+                            <input 
+                                type="tel" 
+                                class="form-group__input" 
+                                id="phoneNumber" 
+                                name="phoneNumber"
+                                placeholder="Nhập số điện thoại"
+                                required
+                            >
+                            <div class="form-group__error">Vui lòng nhập số điện thoại hợp lệ</div>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-row form-row--single">
+                        <div class="form-group">
+                            <label class="form-group__label" for="email">
+                                Email
+                            </label>
+                            <input 
+                                type="email" 
+                                class="form-group__input" 
+                                id="email" 
+                                name="email"
+                                placeholder="Nhập địa chỉ email (không bắt buộc)"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Tỉnh/Thành phố và Quận/Huyện -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-group__label form-group__label--required" for="province">Tỉnh/Thành Phố</label>
+                            <input type="text" class="form-group__select" id="province" name="province" placeholder="Nhập Tỉnh/Thành Phố" required>
+                        </div>
+                    </div>
+
+                    <!-- Phường/Xã và Địa chỉ cụ thể -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-group__label form-group__label--required" for="address">
+                                Số nhà, tên đường
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-group__input" 
+                                id="address" 
+                                name="address"
+                                placeholder="Số nhà, tên đường"
+                                required
+                            >
+                            <div class="form-group__error">Vui lòng nhập địa chỉ cụ thể</div>
+                        </div>
+                    </div>
+
+                    <!-- Ghi chú -->
+                    <div class="form-row form-row--single">
+                        <div class="form-group form-group--full">
+                            <label class="form-group__label" for="notes">
+                                Ghi chú đơn hàng
+                            </label>
+                            <textarea 
+                                class="form-group__textarea" 
+                                id="notes" 
+                                name="notes"
+                                placeholder="Ghi chú về đơn hàng, ví dụ: thời gian hay chỉ dẫn địa điểm giao hàng chi tiết hơn..."
+                                rows="4"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Checkbox Options -->
+                    <div class="form-row form-row--single">
+                         <p class="form-group__label">Phương thức thanh toán</p>
+                        <div class="form-checkbox">
+                            <input type="checkbox" class="form-checkbox__input" id="saveAddress" name="saveAddress">
+                            <label class="form-checkbox__label" for="saveAddress">
+                                Thanh toán khi nhận hàng 
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <a href="{{ url_for('gh.GioHang') }}">
+                            <button type="button" class="form-btn form-btn--secondary">
+                                Quay lại giỏ hàng
+                            </button>
+                        </a>
+                        <button type="submit" class="form-btn form-btn--primary">
+                            Tiến hành thanh toán
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

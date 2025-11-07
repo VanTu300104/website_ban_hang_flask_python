@@ -1,0 +1,329 @@
+ .breadcrumb {
+     background-color: var(--white);
+     padding: 1rem 0;
+     border-bottom: 1px solid var(--gray);
+ }
+
+ .breadcrumb__container {
+     max-width: 1200px;
+     margin: 0 auto;
+     padding: 0 1rem;
+ }
+
+ .breadcrumb__list {
+     display: flex;
+     align-items: center;
+     gap: 0.5rem;
+     font-size: 0.9rem;
+ }
+
+ .breadcrumb__item {
+     list-style: none;
+ }
+
+ .breadcrumb__link {
+     color: var(--medium-gray);
+     text-decoration: none;
+     transition: color 0.3s;
+ }
+
+ .breadcrumb__link:hover {
+     color: var(--primary-red);
+ }
+
+ .breadcrumb__separator {
+     color: var(--medium-gray);
+ }
+
+ .breadcrumb__current {
+     color: var(--primary-red);
+     font-weight: 500;
+ }
+
+ /* Invoice Section */
+ .invoice {
+     padding: 2rem 0;
+     background-color: var(--light-gray);
+ }
+
+ .invoice__container {
+     max-width: 1200px;
+     margin: 0 auto;
+     padding: 0 1rem;
+ }
+
+ .invoice-detail {
+     background-color: var(--white);
+     border-radius: 8px;
+     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+     overflow: hidden;
+ }
+
+ .invoice-detail__header {
+     background-color: var(--primary-black);
+     color: var(--white);
+     padding: 1.5rem;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ }
+
+ .invoice-detail__title {
+     font-size: 1.5rem;
+     font-weight: 600;
+ }
+
+ .invoice-detail__code {
+     font-size: 1rem;
+     opacity: 0.9;
+ }
+
+ .invoice-detail__content {
+     padding: 2rem;
+ }
+
+ /* Invoice Info */
+ .invoice-info {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 2rem;
+     margin-bottom: 2rem;
+     padding-bottom: 2rem;
+     border-bottom: 1px solid var(--gray);
+ }
+
+ .info-group h4 {
+     color: var(--primary-black);
+     font-size: 1.1rem;
+     font-weight: 600;
+     margin-bottom: 1rem;
+     padding-bottom: 0.5rem;
+     border-bottom: 2px solid var(--primary-red);
+ }
+
+ .info-item {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     padding: 0.5rem 0;
+     border-bottom: 1px solid #f0f0f0;
+ }
+
+ .info-item:last-child {
+     border-bottom: none;
+ }
+
+ .info-label {
+     font-weight: 500;
+     color: var(--medium-gray);
+ }
+
+ .info-value {
+     color: var(--primary-black);
+     font-weight: 500;
+ }
+
+ .info-value.price {
+     color: var(--primary-red);
+     font-weight: 600;
+ }
+
+ /* Product Table */
+ .product-table {
+     width: 100%;
+     border-collapse: collapse;
+     margin-bottom: 2rem;
+     background-color: var(--white);
+     border-radius: 8px;
+     overflow: hidden;
+     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+ }
+
+ .product-table thead {
+     background-color: var(--primary-black);
+     color: var(--white);
+ }
+
+ .product-table th,
+ .product-table td {
+     padding: 1rem;
+     text-align: left;
+     border-bottom: 1px solid var(--gray);
+ }
+
+ .product-table th {
+     font-weight: 600;
+     font-size: 0.9rem;
+     text-transform: uppercase;
+     letter-spacing: 0.5px;
+ }
+
+ .product-table tbody tr:hover {
+     background-color: var(--light-gray);
+ }
+
+ .product-table tbody tr:last-child td {
+     border-bottom: none;
+ }
+
+ .product-image {
+     width: 50px;
+     height: 50px;
+     object-fit: cover;
+     border-radius: 4px;
+     border: 1px solid var(--gray);
+ }
+
+ .product-info {
+     display: flex;
+     align-items: center;
+     gap: 1rem;
+ }
+
+ .product-name {
+     font-weight: 500;
+     color: var(--primary-black);
+ }
+
+ .price {
+     color: var(--primary-red);
+     font-weight: 600;
+ }
+
+ /* Invoice Summary */
+ .invoice-summary {
+     background-color: var(--light-gray);
+     padding: 1.5rem;
+     border-radius: 8px;
+     margin-top: 2rem;
+ }
+
+ .summary-row {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     padding: 0.5rem 0;
+     border-bottom: 1px solid var(--gray);
+ }
+
+ .summary-row:last-child {
+     border-bottom: none;
+ }
+
+ .summary-total {
+     background-color: var(--primary-black);
+     color: var(--white);
+     padding: 1rem;
+     border-radius: 4px;
+     margin-top: 1rem;
+     font-size: 1.1rem;
+     font-weight: 600;
+ }
+
+ .summary-label {
+     font-weight: 500;
+ }
+
+ .summary-value {
+     font-weight: 600;
+     color: var(--primary-red);
+ }
+
+ .summary-total .summary-value {
+     color: var(--white);
+ }
+
+ /* Action Buttons */
+ .invoice-actions {
+     display: flex;
+     justify-content: flex-end;
+     gap: 1rem;
+     margin-top: 2rem;
+     padding-top: 2rem;
+     border-top: 1px solid var(--gray);
+ }
+
+ .invoice-btn {
+     padding: 0.8rem 2rem;
+     border-radius: 4px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: all 0.3s;
+     border: none;
+     text-decoration: none;
+     display: inline-flex;
+     align-items: center;
+     gap: 0.5rem;
+ }
+
+ .invoice-btn--secondary {
+     background-color: var(--gray);
+     color: var(--primary-black);
+ }
+
+ .invoice-btn--secondary:hover {
+     background-color: var(--medium-gray);
+ }
+
+ .invoice-btn--primary {
+     background-color: var(--primary-red);
+     color: var(--white);
+ }
+
+ .invoice-btn--primary:hover {
+     background-color: var(--dark-red);
+ }
+
+ /* Status Badge */
+ .status-badge {
+     display: inline-flex;
+     align-items: center;
+     gap: 0.5rem;
+     padding: 0.4rem 0.8rem;
+     border-radius: 20px;
+     font-size: 0.9rem;
+     font-weight: 500;
+     background-color: #e8f5e8;
+     color: #2d7a2d;
+ }
+
+ .status-badge--pending {
+     background-color: #fff3cd;
+     color: #856404;
+ }
+
+ .status-badge--shipping {
+     background-color: #cce5ff;
+     color: #004085;
+ }
+
+ .status-badge--completed {
+     background-color: #e8f5e8;
+     color: #2d7a2d;
+ }
+
+ /* Responsive */
+ @media (max-width: 768px) {
+     .invoice-info {
+         grid-template-columns: 1fr;
+         gap: 1rem;
+     }
+
+     .invoice-actions {
+         flex-direction: column;
+     }
+
+     .product-table {
+         font-size: 0.9rem;
+     }
+
+     .product-table th,
+     .product-table td {
+         padding: 0.5rem;
+     }
+
+     .product-image {
+         width: 40px;
+         height: 40px;
+     }
+ }

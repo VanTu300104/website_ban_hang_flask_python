@@ -1,0 +1,58 @@
+{% extends "BaseAdmin.html" %}
+{% block title %} Quan tri admin {% endblock %}
+
+{% block content %}
+            <!-- Phần Dashboard -->
+            <section class="content-section content-section--active">
+                <div class="content-section__header">
+                    <h2 class="content-section__title">Dashboard</h2>
+                </div>
+
+                <div class="card-grid">
+                    <div class="dashboard-card dashboard-card--blue">
+                        <h3 class="dashboard-card__title">Tổng số sản phẩm</h3>
+                        <p class="dashboard-card__value">{{ product }}</p>
+                    </div>
+                    <div class="dashboard-card dashboard-card--green">
+                        <h3 class="dashboard-card__title">Tổng số tài khoản người dùng</h3>
+                        <p class="dashboard-card__value">{{ user }}</p>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="dashboard-card dashboard-card--blue">
+                        <h3 class="dashboard-card__title">Tổng số sản phẩm danh mục Anime</h3>
+                        <p class="dashboard-card__value">{{ product_Anime }}</p>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="dashboard-card dashboard-card--blue">
+                        <h3 class="dashboard-card__title">Tổng số sản phẩm danh mục Dragon Ball</h3>
+                        <p class="dashboard-card__value">{{ product_db }}</p>
+                    </div>
+                    <div class="dashboard-card dashboard-card--green">
+                        <h3 class="dashboard-card__title">Tổng số sản phẩm danh mục One Piece</h3>
+                        <p class="dashboard-card__value">{{ product_oe }}</p>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="dashboard-card dashboard-card--blue">
+                        <h3 class="dashboard-card__title">Tổng số sản phẩm danh mục Naruto</h3>
+                        <p class="dashboard-card__value">{{ product_no }}</p>
+                    </div>
+                    <div class="dashboard-card dashboard-card--green">
+                        <h3 class="dashboard-card__title">Tổng số sản phẩm danh mục Gundam</h3>
+                        <p class="dashboard-card__value">{{ product_gd }}</p>
+                    </div>
+                </div>
+
+                <div class="card-grid" style="width: 49.1%;">
+                    <div class="dashboard-card dashboard-card--blue">
+                        <h3 class="dashboard-card__title">Tổng số sản phẩm danh mục Xe</h3>
+                        <p class="dashboard-card__value">{{ product_xe }}</p>
+                    </div>
+                </div>
+            </section>
+{% endblock %}

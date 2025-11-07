@@ -1,0 +1,41 @@
+{% extends "BaseQuenMK.html" %}
+{% block title %} {% endblock %}
+
+{% block content %}
+    <!-- Login Block -->
+    <section class="login">
+        <h2 class="login__title">Đặt lại mật khẩu</h2>
+        
+        <form class="login__form" action="{{ url_for('dn.QuenMK') }}" method="post">
+
+            <div class="form-group">
+                <label for="TenDN" class="form-group__label">Nhập Tên Đăng Nhập</label>
+                <input type="text" id="TenDN" name="TenDN" class="form-group__input" placeholder="Nhập tên đăng nhập của bạn" required>
+                
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-group__label">Nhập Mật khẩu mới</label>
+                <input type="password" id="password" name="password" class="form-group__input" placeholder="Nhập mật khẩu mới của bạn" required>
+                
+            </div>
+
+            <div class="form-group">
+                <label for="newpassword" class="form-group__label">Xác Nhận Mật khẩu Mới</label>
+                <input type="password" id="newpassword" name="newpassword" class="form-group__input" placeholder="Nhập lại mật khẩu mới của bạn" required>
+                
+            </div>
+            
+            <button type="submit" class="btn btn--primary">Đặt lại mật khẩu</button>
+        </form>
+    </section>
+
+    {% if message %}
+        <script>
+            var message = "{{ message }}";
+            if (message) {
+                alert(message);
+            }
+        </script>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "BaseChiTietKhachHang.html" %}
+{% block title %} Chi tiet nguoi dung {% endblock %}
+
+{% block content %}
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="breadcrumb__container">
+            <ul class="breadcrumb__list">
+                <li class="breadcrumb__item">
+                    <a href="#" class="breadcrumb__link">Trang chủ</a>
+                </li>
+                <li class="breadcrumb__item">
+                    <span class="breadcrumb__separator">›</span>
+                </li>
+                <li class="breadcrumb__item">
+                    <span class="breadcrumb__current">Tài khoản của tôi</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Account Section -->
+    <section class="account">
+        <form action="{{ url_for('ctnd.LuuSuaKhachHang') }}" method="post" enctype="multipart/form-data">
+            <input type="hidden" value="{{ user.MaND }}" name="MaND">
+            <input type="hidden" value="{{ user.TenDN }}" name="TenDN">
+            <div class="account__container">
+                <!-- Sidebar -->
+                <aside class="account__sidebar">
+                    <div class="account-sidebar">
+                        <div class="account-sidebar__header">
+                            <img src="{{ url_for('static', filename = user.Avatar) }}" alt="Avatar" class="account-sidebar__avatar">
+                            <h3 class="account-sidebar__name">{{ user.TenND }}</h3>
+                            <p class="account-sidebar__email">{{ user.Email }}</p>
+                        </div>
+                        <nav class="account-sidebar__menu">
+                            <ul>
+                                <li class="account-sidebar__menu-item">
+                                    <a href="#" class="account-sidebar__menu-link account-sidebar__menu-link--active">
+                                        <span class="account-sidebar__menu-icon">👤</span>
+                                        Thông tin tài khoản
+                                    </a>
+                                </li>
+                                
+                                <li class="account-sidebar__menu-item">
+                                    <a href="{{ url_for('dn.FormQuenMK') }}" class="account-sidebar__menu-link">
+                                        <span class="account-sidebar__menu-icon">🔒</span>
+                                        Đổi mật khẩu
+                                    </a>
+                                </li>
+                                <li class="account-sidebar__menu-item">
+                                    <a href="{{ url_for('dn.DangXuat') }}" class="account-sidebar__menu-link">
+                                        <span class="account-sidebar__menu-icon">🚪</span>
+                                        Đăng xuất
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </aside>
+    
+                <!-- Main Content -->
+                <main class="account__content">
+                    <div class="account-detail">
+                        <div class="account-detail__header">
+                            <h1 class="account-detail__title">Thông tin tài khoản</h1>
+                            <button class="account-detail__edit-btn">Chỉnh sửa</button>
+                        </div>
+                        
+                        <div class="account-detail__content">
+                            <!-- Avatar Section -->
+                            <div class="account-detail__avatar-section">
+                                <div class="account-detail__avatar-container">
+                                    <img src="{{ url_for('static', filename = user.Avatar) }}" alt="Avatar" class="account-detail__avatar">
+                                    <div class="account-detail__avatar-overlay">
+                                        <span class="account-detail__avatar-icon">📷</span>
+                                    </div>
+                                </div>
+                                <div class="account-detail__avatar-info">
+                                    <h3 class="account-detail__avatar-title">Ảnh đại diện</h3>
+                                    <p class="account-detail__avatar-desc">
+                                        Cập nhật ảnh đại diện của bạn.
+                                    </p>
+                                    <input type="file" name="avatar" onchange="previewAvatar(event)">Thay đổi ảnh</input>
+                                </div>
+                                <img id="avatarPreview" src="#" alt="Preview" style="display:none; max-height: 200px; margin-top: 10px; border-radius: 8px;">
+                            </div>
+    
+                            <!-- Account Information -->
+                            <div class="account-detail__info">
+                                <div class="account-detail__info-row">
+                                    <div class="account-detail__field">
+                                        <label class="account-detail__label">Họ và tên</label>
+                                        <input type="text" value="{{ user.TenND }}" name="TenND" class="account-detail__value">
+                                    </div>
+                                </div>
+    
+                                <div class="account-detail__info-row">
+                                    <div class="account-detail__field">
+                                        <label class="account-detail__label">Số điện thoại</label>
+                                        <input type="tel" value="{{ user.SDT }}" name="SDT" maxlength="10" class="account-detail__value">
+                                    </div>
+                                    <div class="account-detail__field">
+                                        <label class="account-detail__label">Email</label>
+                                        <input type="email" value="{{ user.Email }}" name="Email" class="account-detail__value">
+                                    </div>
+                                </div>
+    
+                                <div class="account-detail__field">
+                                    <label class="account-detail__label">Loại Tài Khoản</label>
+                                    <input type="text" value="{{ user.LoaiTK }}" name="LoaiTK" class="account-detail__value" readonly>
+                                </div>
+                            </div>
+    
+                            <!-- Action Buttons -->
+                            <div class="account-detail__actions">
+                                <a href="{{ url_for('ctnd.ChiTietNguoiDung') }}" style="text-decoration: none;">
+                                    <button type="button" class="account-detail__btn account-detail__btn--secondary">Hủy</button>
+                                </a>
+                                <button type="submit" class="account-detail__btn account-detail__btn--primary">Lưu thay đổi</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </form>
+    </section>
+{% endblock %}

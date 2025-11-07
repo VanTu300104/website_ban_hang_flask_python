@@ -1,0 +1,184 @@
+{% extends "BaseChiTietSanPham.html" %}
+{% block title %} Chi tiet san pham {% endblock %}
+
+{% block content %}
+
+    <main class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <div class="breadcrumb__item">
+                    <a href="/" class="breadcrumb__link">Trang chủ</a>
+                    <span class="breadcrumb__separator">/</span>
+                </div>
+                <div class="breadcrumb__item">
+                    <a href="/MoHinhAnime" class="breadcrumb__link">Mô hình anime</a>
+                    <span class="breadcrumb__separator">/</span>
+                </div>
+                <div class="breadcrumb__item">
+                    <a href="#" class="breadcrumb__link">{{ tables.DM }}</a>
+                    <span class="breadcrumb__separator">/</span>
+                </div>
+                <div class="breadcrumb__item">
+                    <a href="#" class="breadcrumb__link">{{ tables.Tennhanvat }}</a>
+                </div>
+            </div>
+
+            <!-- Product -->
+            <section class="product">
+                <div class="product__gallery">
+                    <img src="{{ url_for('static', filename = images[0]) }}" alt="{{ tables.Ten }}" class="product__main-image">
+                    <div class="product__thumbnails">
+                            <img src="{{ url_for('static', filename = images[1]) }}" alt="{{ tables.Ten }}" class="product__thumbnail product__thumbnail--active">
+                            <img src="{{ url_for('static', filename = images[2]) }}" alt="{{ tables.Ten }}" class="product__thumbnail">
+                            <img src="{{ url_for('static', filename = images[3]) }}" alt="{{ tables.Ten }}" class="product__thumbnail">
+                            <img src="{{ url_for('static', filename = images[4]) }}" alt="{{ tables.Ten }}" class="product__thumbnail">
+                            <img src="{{ url_for('static', filename = images[5]) }}" alt="{{ tables.Ten }}" class="product__thumbnail">
+                            <img src="{{ url_for('static', filename = images[0]) }}" alt="{{ tables.Ten }}" class="product__thumbnail">
+                    </div>
+                </div>
+                    <div class="product__info">
+                        <h1 class="product__title">{{ tables.Ten }}</h1>
+                        
+                        <div class="product__ratings">
+                            <div class="product__stars">★★★★★</div>
+                            <div class="product__reviews-count">(28 đánh giá)</div>
+                        </div>
+                        
+                        <div class="product__price-wrapper">
+                            <div class="product__price">{{ tables.Gia }}</div>
+                            <div class="product__old-price">950.000₫</div>
+                            <div class="product__discount">-10%</div>
+                        </div>
+                        
+                        <div class="product__status">
+                            <div class="product__status-icon">✓</div>
+                            <div class="product__status-text">Còn hàng</div>
+                        </div>
+                        
+                        <div class="product__specs">
+                            <h3 class="product__specs-title">Thông số kỹ thuật</h3>
+                            <div class="product__specs-list">
+                                <div class="product__specs-item">
+                                    <div class="product__specs-label">Chiều cao:</div>
+                                    <div class="product__specs-value">{{ tables.ChieuCao }} cm</div>
+                                </div>
+                                <div class="product__specs-item">
+                                    <div class="product__specs-label">Trọng lượng:</div>
+                                    <div class="product__specs-value">{{ tables.TrongLuong }}g</div>
+                                </div>
+                                <div class="product__specs-item">
+                                    <div class="product__specs-label">Tên nhân vật:</div>
+                                    <div class="product__specs-value">{{ tables.Tennhanvat }}</div>
+                                </div>
+                                <div class="product__specs-item">
+                                    <div class="product__specs-label">Phụ kiện đi kèm:</div>
+                                    <div class="product__specs-value">{{ tables.PhuKien }}</div>
+                                </div>
+                                <div class="product__specs-item">
+                                    <div class="product__specs-label">Vỏ hộp kèm sản phẩm:</div>
+                                    <div class="product__specs-value">{{ tables.VoHop }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <form action="{{ url_for('gh.ThemGioHang') }}" method="post">
+                                <div class="product__quantity">
+                                    <button type="button" class="product__quantity-btn">-</button>
+                                    <input type="text" value="1" name="SoLuong" class="product__quantity-input">
+                                    <button type="button" class="product__quantity-btn">+</button>
+                                </div>
+                                    <input type="hidden" name="Ma_CTSP" value="{{ tables.Ma_CTSP }}">
+                                    <input type="hidden" name="Ten" value="{{ tables.Ten }}">
+                                    <input type="hidden" name="Gia" value="{{ tables.Gia | replace('.', '') }}">
+                                    <input type="hidden" name="DM" value="{{ tables.DM }}">
+                                    <input type="hidden" name="image" value="{{ tables.image }}">
+                                    <button type="submit" class="product__add-to-cart">
+                                        <span>Thêm vào giỏ</span>
+                                    </button>
+                            </form>
+                        </div>
+                    </div>
+            </section>
+
+            <!-- Tabs -->
+            <section class="tabs">
+                <div class="tabs__nav">
+                    <div class="tabs__nav-item tabs__nav-item--active">Mô tả sản phẩm</div>
+                    <div class="tabs__nav-item">Thông tin chi tiết</div>
+                </div>
+                
+                <div class="tabs__content">
+                    <div class="tabs__panel tabs__panel--active">
+                        <h3 class="tabs__panel-title">{{ tables.Ten }}</h3>
+                        <p class="tabs__panel-text">
+                            Được sản xuất bởi thương hiệu uy tín với chất lượng cao, mô hình có khả năng thay đổi tư thế với nhiều phụ kiện đi kèm.
+                        </p>
+                        
+                        <table class="tabs__panel-table">
+                            <tr>
+                                <th>Thông tin</th>
+                                <th>Chi tiết</th>
+                            </tr>
+                            <tr>
+                                <td>Mục đích</td>
+                                <td>Sưu tầm, trưng bày, quà tặng</td>
+                            </tr>
+                            <tr>
+                                <td>Tình trạng</td>
+                                <td>{{ tables.TinhTrang }}</td>
+                            </tr>
+                            <tr>
+                                <td>Kiểu</td>
+                                <td>{{ tables.Kieu }}</td>
+                            </tr>
+                            <tr>
+                                <td>Sản xuất</td>
+                                <td>{{ tables.SanXuat }}</td>
+                            </tr>
+                            <tr>
+                                <td>Chất liệu</td>
+                                <td>{{ tables.ChatLieu }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="tabs__panel">
+                        <h3 class="tabs__panel-title">Thông tin chi tiết</h3>
+                        <p class="tabs__panel-text">
+                            Mô hình {{ tables.Ten }} là phiên bản giới hạn với số lượng sản xuất có hạn. 
+                            Sản phẩm là món quà lý tưởng cho những người hâm mộ bộ truyện {{ tables.DM }}
+                        </p>
+                        <h4>Đặc điểm nổi bật:</h4>
+                        <ul class="tabs__panel-list">
+                            <li>Tỉ lệ chuẩn 1:8</li>
+                            <li>Chi tiết khuôn mặt sắc nét</li>
+                            <li>Màu sắc tươi sáng, không phai</li>
+                            <li>Tư thế thể hiện kỹ năng chiến đấu</li>
+                            <li>Đế trưng bày chắc chắn, có thể tháo rời</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        <!-- Related Products -->
+        <section class="related">
+            <h2 class="related__title">Sản phẩm khác</h2>
+            
+            <div class="related__products">
+                {% for item in Outstanding_Product_Table %}
+                    <a href="{{ url_for('dept.ChiTietSanPham', masp = item.MaSP) }}" style="text-decoration: none;">
+                        <div class="related__product">
+                            <img src="{{url_for('static', filename = item.image)}}" alt="Mô hình Sasuke Uchiha" class="related__product-image">
+                            <div class="related__product-info">
+                                <h3 class="related__product-title">{{ item.TenSP }}</h3>
+                                <div class="related__product-price">{{ item.Gia }}</div>
+                                <button class="related__product-btn">Xem chi tiết</button>
+                            </div>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+{% endblock %}

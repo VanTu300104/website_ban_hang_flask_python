@@ -1,0 +1,110 @@
+{% extends "BaseGioHang.html" %}
+{% block title %} Gio hang {% endblock %}
+
+{% block content %}
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb__container">
+            <ul class="breadcrumb__list">
+                <li class="breadcrumb__item">
+                    <a href="/" class="breadcrumb__link">Trang chủ</a>
+                </li>
+                <li class="breadcrumb__item">
+                    <span class="breadcrumb__current">Giỏ hàng</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <div class="container">
+
+            <h1 class="cart__title" style="margin-bottom: 2rem; font-size: 2rem;">Giỏ hàng của bạn</h1>
+            
+            <div class="cart">
+
+                <div class="cart__items card">
+                    <div class="card__header">
+                        <h2 class="card__title">Sản phẩm</h2>
+                        <p class="card__subtitle">{{ SumCart }} sản phẩm trong giỏ hàng</p>
+                    </div>
+                    <div class="card__body">
+                        {% if cart %}
+                            {% for item in cart %}
+                                <div class="cart-item">
+                                    <img src="{{ url_for('static', filename = item.image) }}" alt="{{item.Ten}}" class="cart-item__image">
+                                    <div class="cart-item__details">
+                                        <h3 class="cart-item__title">{{ item.Ten }} </h3>
+                                        <p class="cart-item__category">Danh mục: {{ item.DM }}</p>
+                                        <p class="cart-item__price">{{ "{:,.0f}".format(item.Gia | tofloat).replace(",", ".") }}₫</p>
+                                        <div class="cart-item__actions">
+                                            <div class="quantity-control">
+                                                <p>Số lượng: {{ item.SoLuong  }}</p>
+                                            </div>
+
+                                            <form action="{{ url_for('gh.XoaGioHang', index = loop.index0) }}" method="post">
+                                                <button type="submit" class="cart-item__remove">
+                                                    <span class="cart-item__remove-icon">🗑️</span>
+                                                    Xóa
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="cart-empty">Giỏ hàng của bạn đang trống.</p>
+                        {% endif %}
+                        <!-- Cart Actions -->
+                        <div class="cart-actions">
+                            <a href="/" style="text-decoration: none;">
+                                <button class="cart-actions__button cart-actions__continue">Tiếp tục mua sắm</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart__summary">
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 class="card__title">Tổng đơn hàng</h2>
+                        </div>
+                        <div class="card__body">
+                            <!-- :,: thêm dấu phẩy ngăn cách hàng nghìn
+                                    .0f: làm tròn về số nguyên (0 chữ số sau dấu phẩy thập phân)
+                                    f:  định dạng số thực (float) -->
+                            <div class="cart-summary__item">
+                                <span class="cart-summary__label">Tạm tính</span>
+                                <span class="cart-summary__value">{{ "{:,.0f}".format(TamTinh) }}₫</span>
+                            </div>
+                            <div class="cart-summary__item">
+                                <span class="cart-summary__label">Giảm giá</span>
+                                <span class="cart-summary__value">0₫</span>
+                            </div>
+                            <div class="cart-summary__item">
+                                <span class="cart-summary__label">Phí vận chuyển</span>
+                                <span class="cart-summary__value">{{ "{:,.0f}".format(free_ship) }}₫</span>
+                            </div>
+                            <div class="cart-summary__total">
+                                <span class="cart-summary__total-label">Tổng cộng</span>
+                                <span class="cart-summary__total-value">{{ "{:,.0f}".format(TongTien) }}₫</span>
+                            </div>
+                            <p class="cart-summary__note">Đã bao gồm VAT (nếu có)</p>
+                            <a href="{{ url_for('tt.ThanhToan') }}" class="cart-summary__checkout">Tiến hành thanh toán</a>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    {% if message %}
+        <script>
+            var message = "{{ message }}";
+            if (message) {
+                alert(message);
+            }
+        </script>
+    {% endif %}
+{% endblock %}

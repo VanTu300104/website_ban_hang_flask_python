@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet"
+    href="{{url_for('static', filename = 'assets/Font/fontawesome-free-6.6.0/fontawesome-free-6.6.0-web/css/all.min.css')}}">
+  <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/base.css')}}">
+  <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/Header.css')}}">
+  <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/DangNhap.css')}}">
+  <link rel="stylesheet" href="{{url_for('static', filename = 'CSS/footer.css')}}">
+  <title>{% block title %} {% endblock %}</title>
+  <script>
+    var message = "{{ message }}";
+    if (message) {
+      alert(message);
+    }
+  </script>
+</head>
+
+<body class="page">
+  <!-- đầu trang  -->
+  <header class="header">
+    <div class="header__container">
+      <img src="{{url_for('static', filename = 'assets/images/logo1.png')}}" alt="logo" class="header_logo">
+
+      <ul class="header__nav">
+        <li class="header__nav-item">
+          <a href="#" class="header__nav-link header__nav-link--click">Trang chủ</a>
+        </li>
+        <li class="header__nav-item header__nav-item--hover">
+          <p class="header__nav-title-dropdown">Danh mục sản phẩm</p>
+          <div class="header__nav-item-dropdown">
+            <ul>
+              <li class="header__nav-list-category header__nav-list-category--hover-item"><a href="/MoHinhAnime"
+                  class="header__nav-link-dropdown">Mô hình Anime</a>
+                <div class="header__nav-dropdown-anime">
+                  <ul>
+                    <li class="header__nav-list-category header__nav-list-category--hover"><a href="/MoHinhDragonBall"
+                        class="header__nav-link-dropdown">Mô hình Dragon Ball</a></li>
+                    <li class="header__nav-list-category header__nav-list-category--hover"><a href="/MoHinhNaruto"
+                        class="header__nav-link-dropdown">Mô hình Naruto</a></li>
+                    <li class="header__nav-list-category header__nav-list-category--hover"><a href="/MoHinhOnePiece"
+                        class="header__nav-link-dropdown">Mô hình One Piece</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="header__nav-list-category"><a href="/MoHinhGunDam" class="header__nav-link-dropdown">Mô hình
+                  Gundam</a></li>
+              <li class="header__nav-list-category"><a href="/MoHinhXe" class="header__nav-link-dropdown">Mô hình xe</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="header__nav-item">
+          <a href="/GioiThieu" class="header__nav-link">Giới thiệu</a>
+        </li>
+        <li class="header__nav-item">
+          <a href="/KhuyenMai" class="header__nav-link">Khuyến mãi</a>
+        </li>
+        <li class="header__nav-item">
+          <a href="/LienHe" class="header__nav-link">Liên hệ</a>
+        </li>
+      </ul>
+
+      <div class="header__actions">
+        <form action="{{ url_for('search.Search') }}" method="get" class="header__actions-search">
+          <input type="text" name="search" class="header__actions-text-search" placeholder="tìm kiếm sản phẩm"
+            value="{{search}}">
+          <button type="submit" class="header__action-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+      </div>
+      <ul class="header__actions-list">
+        <li class="header__actions-list-item header__actions-list-item--hover">
+          <a href="{{ url_for('ctnd.ChiTietNguoiDung') }}" class="header__actions-list-icon header__actions-list-icon--user">
+            {% if session.user_info and session.user_info.Avatar and session.user_info.LoaiTaiKhoan == 'nguoidung'%}
+            <img src="{{ url_for('static', filename = session.user_info.Avatar) }}" alt="avatar_user"
+              style="height: 25px; width: 25px; border-radius: 50%;">
+            {% elif session.user_info and session.user_info.LoaiTaiKhoan == 'nguoidung'%}
+            <img src="{{ url_for('static', filename='assets/Avarta_KH/default_avatar.webp') }}" alt="default_avatar"
+              style="height: 25px; width: 25px; border-radius: 50%;">
+            {% else %}
+            <i class="fa-solid fa-user"></i>
+            {% endif %}
+          </a>
+          <div class="header__actions-list-category-user">
+            <ul class="header__actions-user-list">
+              {% if session.user_info and session.user_info.LoaiTaiKhoan == 'nguoidung' %}
+              <li class="header__actions-caterory-user-item header__actions-caterory-user-item--border">
+                {{ session.user_info.TenND }}
+              </li>
+              <li class="header__actions-caterory-user-item">
+                <a href="{{ url_for('dn.DangXuat') }}"
+                  class="header__actions-list-link header__actions-list-link--click">Đăng Xuất</a>
+              </li>
+              {% else %}
+              <li class="header__actions-caterory-user-item header__actions-caterory-user-item--border">
+                <a href="/DangKy" class="header__actions-list-link header__actions-list-link--click">
+                  Đăng kí
+                </a>
+              </li>
+              <li class="header__actions-caterory-user-item">
+                <a href="/DangNhap" class="header__actions-list-link header__actions-list-link--click">
+                  Đăng nhập
+                </a>
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+        </li>
+        <li class="header__actions-list-item">
+          <a href="{{ url_for('gh.GioHang') }}" class="header__actions-list-icon"><i
+              class="fa-solid fa-cart-shopping"></i></a>
+        </li>
+      </ul>
+    </div>
+   </div>
+  </header>
+
+  {% block content %} {% endblock %}
+
+  <!-- chân trang  -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__content">
+        <div class="footer__column">
+          <h3 class="footer__column-title">ModelShop</h3>
+          <p style="color: #bbb; font-size: 0.9rem; margin-bottom: 1rem;">Cửa hàng mô hình cao cấp chính hãng hàng đầu
+            Việt Nam. Chúng tôi cam kết mang đến những sản phẩm chất lượng nhất.</p>
+          <div class="footer__social">
+            <a href="" class="footer__social-link">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="footer__social-link">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="footer__social-link">
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a href="#" class="footer__social-link">
+              <i class="fab fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__column">
+          <h3 class="footer__column-title">Danh Mục Sản Phẩm</h3>
+          <ul class="footer__list">
+            <li class="footer__list-item"><a href="#">Mô hình Gundam</a></li>
+            <li class="footer__list-item"><a href="#">Mô hình Anime</a></li>
+            <li class="footer__list-item"><a href="#">Mô hình Xe</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__column">
+          <h3 class="footer__column-title">Thông Tin</h3>
+          <ul class="footer__list">
+            <li class="footer__list-item"><a href="#">Về chúng tôi</a></li>
+            <li class="footer__list-item"><a href="#">Chính sách bảo hành</a></li>
+            <li class="footer__list-item"><a href="#">Phương thức vận chuyển</a></li>
+            <li class="footer__list-item"><a href="#">Chính sách đổi trả</a></li>
+            <li class="footer__list-item"><a href="#">Câu hỏi thường gặp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__column">
+          <h3 class="footer__column-title">Liên Hệ</h3>
+          <ul class="footer__contact">
+            <li class="footer__contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>123 An Khánh, Ninh Kiều, TP.Cần Thơ</span>
+            </li>
+            <li class="footer__contact-item">
+              <i class="fas fa-phone-alt"></i>
+              <span>0123 456 789</span>
+            </li>
+            <li class="footer__contact-item">
+              <i class="far fa-envelope"></i>
+              <span>info@modelshop.vn</span>
+            </li>
+            <li class="footer__contact-item">
+              <i class="far fa-clock"></i>
+              <span>Thứ 2 - Chủ nhật: 9:00 - 21:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__payment">
+        <h4 class="footer__payment-title">Phương Thức Thanh Toán</h4>
+        <div class="footer__payment-icons">
+          <img src="{{url_for('static', filename = 'assets/images/Visa_Inc._logo.svg.png')}}" alt="Visa">
+          <img src="{{url_for('static', filename = 'assets/images/MasterCard-Logo-1996-2016-1.png')}}" alt="Mastercard">
+          <img src="{{url_for('static', filename = 'assets/images/MoMo_Logo.png')}}" alt="MoMo">
+          <img src="{{url_for('static', filename = 'assets/images/Logo-ZaloPay-Square.webp')}}" alt="ZaloPay">
+          <img
+            src="{{url_for('static', filename = 'assets/images/pngtree-cod-cash-on-delivery-pay-on-the-spot-vector-png-image_6668361.png')}}"
+            alt="COD">
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2025 ModelShop. Tất cả các quyền được bảo lưu.</p>
+        <div class="footer__policy">
+          <a href="#">Điều khoản sử dụng</a>
+          <a href="#">Chính sách bảo mật</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

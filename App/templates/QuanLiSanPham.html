@@ -1,0 +1,76 @@
+{% extends "BaseQuanLiSanPham.html" %}
+{% block title %} Quan li san pham {% endblock %}
+
+{% block content %}
+    <!-- Phần quản lý sản phẩm -->
+    <section id="products" class="products-section">
+        <!-- Phần tìm kiếm -->
+        <form action="{{ url_for('qlsp.QuanLiSanPham') }}" method="get">
+            <div class="search-section">
+                <input type="text" name="search_product" id="productSearch" class="search-section__input" placeholder="Tìm kiếm sản phẩm...">
+                <button type="submit" class="search-section__btn">Tìm kiếm</button>
+            </div>
+        </form>
+
+        <div class="section-header">
+            <h2 class="section-header__title"></h2>
+            <button class="btn btn--primary"><a href="/ThemSanPham" style="text-decoration: none; color: white;">Thêm
+                    Sản phẩm mới</a></button>
+        </div>
+
+        <!-- Bảng danh sách sản phẩm -->
+        <div class="products-table">
+            <table class="products-table__table">
+                <thead>
+                    <tr class="products-table__row">
+                        <th class="products-table__cell products-table__header">MaSP</th>
+                        <th class="products-table__cell products-table__header">Hình ảnh</th>
+                        <th class="products-table__cell products-table__header">Tên sản phẩm</th>
+                        <th class="products-table__cell products-table__header">Danh mục</th>
+                        <th class="products-table__cell products-table__header">Giá</th>
+                        <th class="products-table__cell products-table__header">Tồn kho</th>
+                        <th class="products-table__cell products-table__header">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTable">
+                    {% if tables %}
+                        {% for item in tables %}
+                            <tr class="products-table__row">
+                                <td class="products-table__cell">
+                                    <span class="products-table__id">{{ item.MaSP }}</span>
+                                </td>
+                                <td class="products-table__cell">
+                                {% if item.image %}
+                                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.TenSP }}" width="50" class="products-table__image">
+                                {% else %}
+                                    <span>Không có ảnh</span>
+                                {% endif %}
+                                </td>
+                                <td class="products-table__cell">{{ item.TenSP }}</td>
+                                <td class="products-table__cell">{{ item.DM }}</td>
+                                <td class="products-table__cell products-table__price">{{ item.Gia }} vnđ</td>
+                                <td class="products-table__cell">
+                                    <span class="products-table__stock">{{ item.SoLuong }}</span>
+                                </td>
+                                <td class="products-table__cell products-table__actions">
+                                    <form action="{{ url_for('qlsp.FormSuaThongTinSanPham') }}" method="get">
+                                        <input type="hidden" name="MaSP" value="{{ item.MaSP }}">
+                                        <button class="btn btn--edit">Sửa</button>
+                                    </form>
+                                    <form action="{{ url_for('qlsp.XoaSanPham') }}" method="get">
+                                        <input type="hidden" name="delete_product" value="{{ item.MaSP }}">
+                                        <button type="submit" class="btn btn--delete">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                {% else %}
+                        <div style="width: 100%; height: 300px; display: flex;">
+                            <h3 style="margin: auto;">Không tìm thấy sản phẩm trên</h3>
+                        </div>
+                {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

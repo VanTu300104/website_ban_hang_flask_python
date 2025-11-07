@@ -1,0 +1,81 @@
+{% extends "BaseDangKy.html" %}
+{% block title %} Dang Ky {% endblock %}
+
+{% block content %}
+
+    <!--Khối chính của trang đăng ký -->
+    <section class="register">
+        <h2 class="register__title">Đăng ký tài khoản</h2>
+        
+        <!--Đăng nhập bằng mạng xã hội -->
+        <div class="social-login">
+            <a href="#" class="social-login__btn">
+                <i class="social-login__icon social-login__icon--facebook fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-login__btn">
+                <i class="social-login__icon social-login__icon--google fab fa-google"></i>
+            </a>
+        </div>
+        
+        <!-- Thanh phân cách -->
+        <div class="divider">
+            <span class="divider__text">Hoặc đăng ký tài khoản mới</span>
+        </div>
+        
+        <!-- Form đăng ký -->
+        <form class="register__form" action="{{ url_for('dk.DangKy') }}" method="post">
+            <!-- Họ và tên -->
+            <div class="form-group">
+                <label for="fullname" class="form-group__label">Họ và tên</label>
+                <input type="text" id="fullname" name="fullname" class="form-group__input" placeholder="Nhập họ và tên của bạn" required>
+            </div>
+
+            <div class="form-group">
+                <label for="id_user" class="form-group__label">Mã tài khoản người dùng</label>
+                <input type="text" id="id_user" name="id_user" class="form-group__input" placeholder="Nhập tối đa 10 kí tự" required>
+            </div>
+            
+            <!-- Tên Đăng nhập -->
+            <div class="form-group">
+                <label for="tendangnhap" class="form-group__label">Tên đăng nhập</label>
+                <input type="text" id="tendangnhap" name="user_name" class="form-group__input" placeholder="Nhập tên đăng nhập của bạn" required>
+            </div>
+
+            <!--Mật khẩu -->
+            <div class="form-group">
+                <label for="password" class="form-group__label">Mật khẩu</label>
+                <input type="password" id="password" name="password" class="form-group__input" placeholder="Tạo mật khẩu (tối thiểu 8 ký tự)" required>
+            </div>
+            
+            <!--Xác nhận mật khẩu -->
+            <div class="form-group">
+                <label for="email" class="form-group__label">Email</label>
+                <input type="email" id="email" name="email" class="form-group__input" placeholder="Nhập email của bạn" required>
+            </div>
+
+            <!--Số điện thoại -->
+            <div class="form-group">
+                <label for="phone" class="form-group__label">Số điện thoại</label>
+                <input type="text" id="phone" name="phone" class="form-group__input" placeholder="Nhập số điện thoại của bạn">
+            </div>
+            
+            <!-- Đồng ý điều khoản -->
+            <div class="checkbox">
+                <input type="checkbox" id="checkbox" name="checkbox" class="checkbox__input">
+                <label for="checkbox" class="checkbox__label">
+                    Tôi đồng ý với 
+                    <a href="#" class="link link--checkbox">Điều khoản sử dụng</a> và 
+                    <a href="#" class="link link--checkbox">Chính sách bảo mật</a>
+                </label>
+            </div>
+            
+            <!-- Button: Nút đăng ký -->
+            <button type="submit" class="btn btn--primary">Đăng ký</button>
+        </form>
+        
+        <!-- Element: Footer chứa link đăng nhập -->
+        <div class="register__footer">
+            Đã có tài khoản? <a href="/DangNhap" class="link link--login">Đăng nhập ngay</a>
+        </div>
+    </section>
+{% endblock %}

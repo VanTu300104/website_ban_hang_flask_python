@@ -1,0 +1,145 @@
+{% extends "BaseMoHinhNaruto.html" %}
+{% block title %} Mo Hinh Naruto {% endblock %}
+
+{% block content %}
+    <!-- Page Banner -->
+    <section class="page-banner-naruto">
+        <div class="page-banner__content">
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="breadcrumb__container">
+            <ul class="breadcrumb__list">
+                <li class="breadcrumb__item">
+                    <a href="/" class="breadcrumb__link">Trang chủ</a>
+                </li>
+                <li class="breadcrumb__item">
+                    <a href="/MoHinhAnime" class="breadcrumb__link breadcrumb__link--active">Mô hình anime</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter">
+        <div class="filter__container">
+            <div class="filter__group">
+                <span class="filter__label">Sắp xếp theo:</span>
+                <form action="/MoHinhNaruto" method="GET">
+                    <select class="filter__select" name="filter_type" onchange="this.form.submit()">
+                        <option value="popular" {% if filter_type == 'popular' %} selected {% endif %}>Phổ biến nhất</option>
+                        <option value="price-asc" {% if filter_type == 'price-asc' %} selected {% endif %}>Giá: Thấp đến Cao</option>
+                        <option value="price-desc" {% if filter_type == 'price-desc' %} selected {% endif %}>Giá: Cao đến Thấp</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="anime-categories">
+        <div class="anime-categories__container">
+            <h2 class="anime-categories__title">Bộ sưu tập theo series</h2>
+            <div class="anime-categories__list">
+                <a href="/MoHinhAnime" class="anime-category">
+                    <span class="anime-category__icon"></span>
+                    Tất cả
+                </a>
+                <a href="#" class="anime-category anime-category--active" >
+                    <span class="anime-category__icon"></span>
+                    Naruto
+                </a>
+                <a href="/MoHinhOnePiece" class="anime-category">
+                    <span class="anime-category__icon"></span>
+                    One Piece
+                </a>
+                <a href="/MoHinhDragonBall" class="anime-category">
+                    <span class="anime-category__icon"></span>
+                    Dragon Ball
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-grid">
+        <div class="products-grid__container">
+            <div class="products-grid__list">
+                <!-- Product 1 -->
+                {% for i in Table %}
+                    <div class="product-card">
+                        <a href="{{ url_for('dept.ChiTietSanPham', masp = i.MaSP) }}" class="products__click">
+
+                            <div class="product-card__image-container">
+                                <img src="{{url_for('static', filename = i.img)}}" alt="{i.Ten}" class="product-card__image">
+                                <span class="product-card__badge">Mới</span>
+                            </div>
+                            <div class="product-card__content">
+                                <p class="product-card__series">{{i.DM}}</p>
+                                <h3 class="product-card__title">{{i.Ten}}</h3>
+                                <div class="product-card__stars">
+                                    ★★★★★ <span class="product-card__rating-count">(120)</span>
+                                </div>
+                                <div class="product-card__price">
+                                    <span class="product-card__current-price">{{i.Gia}}</span>
+                                    <span class="product-card__old-price">950.000₫</span>
+                                </div>
+                                <div class="product-card__actions">
+                                    <button class="product-card__button">Xem chi tiết</button>
+                                    <button class="product-card__wishlist">❤️</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <ul class="pagination__list" id="paginationList">
+                    <!-- nút «-->
+                    <li class="pagination__item">
+                        <a href="{{ url_for('blpMoHinhNaruto.MoHinhNaruto', page = page - 1, filter_type = filter_type, search = search) }}" 
+                        class="pagination__link {% if page == 1 %} {% endif %}">«</a>
+                    </li> 
+
+                    <!-- Số trang  -->
+                    {% for i in range(1, total_pages + 1) %}
+                    <li class="pagination__item">
+                        <a href="{{ url_for('blpMoHinhNaruto.MoHinhNaruto', page = i, filter_type = filter_type, search = search) }}" 
+                        class="pagination__link {% if i == page %} pagination__link--active {% endif %}" data-page="{{ i }}">{{i}}</a>
+                    </li>
+                    {% endfor %}
+
+                    <!-- Nút » -->
+                    <li class="pagination__item">
+                        <a href="{{ url_for('blpMoHinhNaruto.MoHinhNaruto', page = page + 1, filter_type = filter_type, search = search) }}" 
+                        class="pagination__link {% if page == total_pages %} {% endif %}">»</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="featured-collections">
+        <div class="featured-collections__container">
+            <h2 class="section-title--light">Bộ Sưu Tập Nổi Bật</h2>
+            
+             <div class="collections">
+                <!-- Collection 1 -->
+                {% for items in Outstanding_Product_Table %}
+                    <div class="collection-card">
+                        <img src="{{ url_for('static', filename = items.image) }}" alt="{items.TENSP}" class="collection-card__image">
+                        <div class="collection-card__content">
+                            <h3 class="collection-card__title">{{items.TenSP}}</h3>
+                            <p class="collection-card__count">{{items.SL}} sản phẩm</p>
+                        </div>
+                    </div>
+                {% endfor%}
+            </div>
+        </div>
+    </section>
+{% endblock %}

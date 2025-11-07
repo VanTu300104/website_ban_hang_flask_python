@@ -1,0 +1,236 @@
+ /*Khối chính chứa toàn bộ form đăng ký */
+ .register 
+ {
+     max-width: 500px;
+     margin: 60px auto;
+     padding: 30px;
+     background-color: #fff;
+     border-radius: 8px;
+     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+ }
+
+ /*Tiêu đề của form đăng ký */
+ .register__title 
+ {
+     font-size: 24px;
+     font-weight: 600;
+     text-align: center;
+     margin-bottom: 25px;
+     color: #333;
+ }
+
+ /* Form chứa các input đăng ký */
+ .register__form 
+ {
+     display: flex;
+     flex-direction: column;
+     gap: 15px;
+ }
+
+ /* Phần footer chứa link đăng nhập */
+ .register__footer 
+ {
+     text-align: center;
+     margin-top: 20px;
+     font-size: 14px;
+     color: #666;
+ }
+
+ /* Khối chứa từng cặp label và input */
+ .form-group 
+ {
+     display: flex;
+     flex-direction: column;
+     gap: 5px;
+ }
+
+ /* Nhãn của input */
+ .form-group__label 
+ {
+     font-size: 14px;
+     font-weight: 500;
+     color: #333;
+ }
+
+ /* Ô input nhập liệu */
+ .form-group__input 
+ {
+     padding: 12px 15px;
+     border: 1px solid #ddd;
+     border-radius: 5px;
+     font-size: 14px;
+     transition: border-color 0.3s;
+ }
+
+ /* Trạng thái focus của input */
+ .form-group__input:focus 
+ {
+     border-color: #ff6b6b;
+     outline: none;
+ }
+
+ /* Màu placeholder của input */
+ .form-group__input::placeholder 
+ {
+     color: #aaa;
+ }
+
+ /*Khối nút bấm */
+ .btn 
+ {
+     border: none;
+     border-radius: 5px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: background-color 0.3s;
+ }
+
+ /* Modifier: Nút chính (màu đỏ) */
+ .btn--primary 
+ {
+     background-color: #ff6b6b;
+     color: white;
+     padding: 12px;
+     font-size: 16px;
+     margin-top: 10px;
+ }
+
+ /* Trạng thái hover của nút chính */
+ .btn--primary:hover 
+ {
+     background-color: #ff5252;
+ }
+
+ /* Khối thanh phân cách */
+ .divider 
+ {
+     display: flex;
+     align-items: center;
+     text-align: center;
+     margin: 20px 0;
+ }
+
+ /* Tạo đường kẻ trước và sau text */
+ .divider::before,
+ .divider::after 
+ {
+     content: '';
+     flex: 1;
+     border-bottom: 1px solid #ddd;
+ }
+
+ /* Element: Text giữa hai đường kẻ */
+ .divider__text 
+ {
+     padding: 0 10px;
+     color: #777;
+     font-size: 14px;
+ }
+
+ /* Block Social Login - Khối đăng nhập mạng xã hội */
+ .social-login 
+ {
+     display: flex;
+     justify-content: center;
+     gap: 15px;
+     margin-bottom: 20px;
+ }
+
+ /* Nút đăng nhập mạng xã hội */
+ .social-login__btn 
+ {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     width: 40px;
+     height: 40px;
+     border-radius: 50%;
+     background-color: #f5f5f5;
+     transition: background-color 0.3s;
+     text-decoration: none;
+ }
+
+ /* Trạng thái hover của nút mạng xã hội */
+ .social-login__btn:hover 
+ {
+     background-color: #eaeaea;
+ }
+
+ /* Element: Icon mạng xã hội */
+ .social-login__icon 
+ {
+     font-size: 18px;
+ }
+
+ /* Modifier: Icon Facebook */
+ .social-login__icon--facebook
+  {
+     color: #3b5998;
+ }
+
+ /* Modifier: Icon Google */
+ .social-login__icon--google 
+ {
+     color: #dd4b39;
+ }
+
+ /* Block Link - Khối liên kết */
+ .link 
+ {
+     text-decoration: none;
+ }
+
+ /* Modifier: Link đăng nhập */
+ .link--login 
+ {
+     color: #ff6b6b;
+     font-weight: 500;
+ }
+
+ /* Trạng thái hover của link đăng nhập */
+ .link--login:hover 
+ {
+     text-decoration: underline;
+ }
+
+ /* Modifier: Link điều khoản */
+ .link--checkbox 
+ {
+     color: #ff6b6b;
+ }
+
+ /* Trạng thái hover của link điều khoản */
+ .link--checkbox:hover 
+ {
+     text-decoration: underline;
+ }
+
+ /* Khối checkbox */
+ .checkbox 
+ {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     margin-top: 5px;
+ }
+
+ /* Ô tick checkbox */
+ .checkbox__input 
+ {
+     width: 16px;
+     height: 16px;
+     cursor: pointer;
+ }
+
+ /* Nhãn của checkbox */
+ .checkbox__label 
+ {
+     font-size: 14px;
+     color: #666;
+ }
+
+ /* hiện chữ đỏ khi click vào */
+ .header__actions-list-link--bg 
+ {
+    color: var(--primary-red);
+ }

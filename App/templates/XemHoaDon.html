@@ -1,0 +1,100 @@
+{% extends "BaseXemHoaDon.html" %}
+{% block title %} Xem Hóa Đơn {% endblock %}
+
+{% block content %}
+<section class="invoice">
+    <div class="invoice__container">
+        {% for hd in danh_sach_hoa_don %}
+        <div class="invoice-detail">
+            <div class="invoice-detail__header">
+                <h1 class="invoice-detail__title">Hóa đơn</h1>
+                <div class="invoice-detail__code">Mã HĐ: {{ hd.hoa_don.MaHD }}</div>
+            </div>
+
+            <div class="invoice-detail__content">
+                <!-- Thông tin đơn hàng và giao hàng -->
+                <div class="invoice-info">
+                    <div class="info-group">
+                        <h4>Thông tin đơn hàng</h4>
+                        <div class="info-item">
+                            <span class="info-label">Mã hóa đơn:</span>
+                            <span class="info-value">{{ hd.hoa_don.MaHD }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Ngày đặt:</span>
+                            <span class="info-value">{{ hd.hoa_don.ThoiDiemDatHang.strftime('%d/%m/%Y') }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Trạng thái:</span>
+                            <span class="status-badge status-badge--shipping">
+                                <i class="fas fa-truck"></i> Đang giao hàng
+                            </span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Phương thức thanh toán:</span>
+                            <span class="info-value">Thanh toán khi nhận hàng</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Mã khách hàng:</span>
+                            <span class="info-value">{{ hd.hoa_don.MaND }}</span>
+                        </div>
+                    </div>
+
+                    <div class="info-group">
+                        <h4>Thông tin giao hàng</h4>
+                        <div class="info-item"><span class="info-label">Tên người nhận:</span><span class="info-value">{{ hd.hoa_don.TenKH }}</span></div>
+                        <div class="info-item"><span class="info-label">SĐT:</span><span class="info-value">{{ hd.hoa_don.SDT }}</span></div>
+                        <div class="info-item"><span class="info-label">Email:</span><span class="info-value">{{ hd.hoa_don.Emai }}</span></div>
+                        <div class="info-item"><span class="info-label">Địa chỉ:</span><span class="info-value">{{ hd.hoa_don.DiaChiGiaoHang }}</span></div>
+                        <div class="info-item"><span class="info-label">Phí ship:</span><span class="info-value price">{{ "{:,.0f}".format(hd.hoa_don.PhiShip) }}₫</span></div>
+                        <div class="info-item"><span class="info-label">Ghi chú:</span><span class="info-value">{{ hd.hoa_don.GhiChu }}</span></div>
+                    </div>
+                </div>
+
+                <!-- Bảng sản phẩm -->
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Sản phẩm</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sp in hd.chi_tiet %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>
+                                <div class="product-info">
+                                    <img src="{{ url_for('static', filename = sp.Ma_Images) }}" alt="{{ sp.TenSanPham }}" class="product-image">
+                                    <span class="product-name">{{ sp.TenSanPham }}</span>
+                                </div>
+                            </td>
+                            <td>{{ sp.SoLuong }}</td>
+                            <td class="price">{{ "{:,.0f}".format(sp.GiaChiTietHoaDon) }}₫</td>
+                            <td class="price">{{ "{:,.0f}".format(sp.GiaChiTietHoaDon * sp.SoLuong) }}₫</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+               
+                <div class="invoice-summary">
+                    <div class="summary-row"><span class="summary-label">Tạm tính:</span><span class="summary-value">{{ "{:,.0f}".format(hd.tam_tinh) }}₫</span></div>
+                    <div class="summary-row"><span class="summary-label">Phí vận chuyển:</span><span class="summary-value">{{ "{:,.0f}".format(hd.hoa_don.PhiShip) }}₫</span></div>
+                    <div class="summary-row summary-total"><span class="summary-label">Tổng cộng:</span><span class="summary-value">{{ "{:,.0f}".format(hd.tong_cong) }}₫</span></div>
+                </div>
+
+            
+                <div class="invoice-actions">
+                    <a href="{{ url_for('ctnd.ChiTietNguoiDung') }}" class="invoice-btn invoice-btn--primary">Trở về</a>
+                </div>
+            </div>
+        </div>
+        <hr class="invoice-divider">
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
